@@ -1,0 +1,165 @@
+/* =========================================================
+   가늠 디자인 토큰 (Design Tokens)
+   ---------------------------------------------------------
+   피그마 '가늠 UI 코드 구현' 파일의 변수(Variables)와
+   텍스트 스타일을 그대로 옮긴 값이에요.
+   색이나 글자 크기를 바꾸고 싶으면 이 파일만 고치면
+   앱 화면(index.html)과 디자인 시스템 문서(design-system.html)가
+   함께 바뀝니다.
+   ========================================================= */
+
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  /* ---------- 프라이머리 (Primary) ---------- */
+  --primary-200: #d5edfc;
+  --primary-300: #b3e0fa;
+  --primary-500: #5db4e8;
+  --primary-600: #91cff5; /* 메인 색 · 기본 버튼 */
+  --primary-700: #156aa5;
+  --primary-900: #0c304d;
+
+  /* ---------- 세컨더리 (Secondary) ---------- */
+  --secondary-200: #fde0eb;
+  --secondary-300: #f9c6da;
+  --secondary-500: #e981ad;
+  --secondary-600: #f5a9c5; /* 강조 글자 · 남은 시간 */
+  --secondary-700: #ad336a;
+  --secondary-900: #531532;
+
+  /* ---------- 그레이 스케일 (Gray scale) ---------- */
+  --background: #12141c;
+  --surface-01: #1d202b; /* 팝업 · 카드 바탕 */
+  --surface-02: #292d3a; /* 타일 · 보조 버튼 */
+  --text-primary: #e9e8f0;
+  --text-secondary: #b9becf;
+  --text-tertiary: #9198ab;
+  --border-functional: #72798d;
+
+  /* ---------- 기타 (Etc.) ---------- */
+  --surface-alt: #e9f0f8; /* 로고 글자 */
+  --warning: #ffd27a;
+
+  /* ---------- 그라데이션 ---------- */
+  /* GD 01 : 하늘색 → 분홍 (강조 버튼 · 진행 막대) */
+  --gd-01: linear-gradient(90deg, var(--primary-600) 0%, var(--secondary-600) 100%);
+  /* GD 02 : 피그마 변수에 값이 비어 있어 타이머 테두리 색으로 정리 (라벤더 → 연파랑) */
+  --gd-02: linear-gradient(90deg, #e7a6fd 0%, rgba(197, 181, 252, 0) 50.5%, #a3c4fc 100%);
+
+  /* ---------- 화면에서 함께 쓰는 보조 색 ----------
+     피그마 변수로는 없지만 여러 화면에 반복해서 나오는 값 */
+  --accent-link: #a3c4fc;     /* '변경' 링크 · 선택된 탭 */
+  --tab-inactive: #969ca4;    /* 선택 안 된 탭 */
+  --text-muted: #b2b8bf;      /* 작은 안내 글자 */
+  --text-on-glass: #f1f6fa;   /* 영상 위 글자 */
+  --chip-bg: rgba(233, 232, 240, 0.1);
+  --info-bg: rgba(12, 48, 77, 0.2);        /* Primary 900 · 20% */
+  --badge-bg: rgba(173, 51, 106, 0.3);     /* Secondary 700 · 30% */
+  --dim: rgba(2, 2, 17, 0.76);             /* 팝업 뒤 어둡게 */
+
+  /* 유리(글라스) — 시야 공유 화면의 떠 있는 요소 */
+  --glass-bg: rgba(10, 15, 23, 0.6);
+  --glass-bg-strong: rgba(10, 15, 23, 0.7);
+  --glass-bg-card: rgba(10, 15, 23, 0.68);
+  --glass-border: rgba(241, 246, 250, 0.14);
+  --glass-blur: 2px;
+  --tool-on: rgba(145, 207, 245, 0.4);     /* Primary 600 · 40% */
+  --tool-off: rgba(241, 246, 250, 0.08);
+
+  /* ---------- 2차 화면 색 (온보딩 · 설정 · 안내 화면, 2026-12-18 추가) ----------
+     피그마 변수에는 아직 없고, 새로 받은 화면 그림에서 잰 값 */
+  --bg-app: #111925;          /* 설정 · 안내 화면 바탕 */
+  --surface-03: #2e3a47;      /* 아이콘 칸 · 칩 · 선택된 카드 */
+  --surface-sheet: #161c27;   /* 아래에서 올라오는 시트 */
+  --surface-selected: #222838;/* 시트에서 고른 항목 */
+  --line: #3a4150;            /* 테두리 · 꺼진 막대 · 손잡이 */
+  --line-strong: #4a5263;     /* 꺼진 체크·라디오 테두리 */
+  --divider: #222838;         /* 목록 사이 구분선 */
+  --text-placeholder: #868b9a;/* 검색창 안내 글자 */
+  --map-bg: #1f2b3d;          /* 지도 자리 */
+  --map-range: #2f4256;       /* 지도 반경 */
+  --warn-card-bg: #2a2430;    /* 확인 필요 카드 */
+  --warn-card-border: #5a3a4e;
+
+  /* ---------- 화면 배경 ---------- */
+  --bg-home:
+    linear-gradient(rgba(18, 20, 28, 0.84), rgba(18, 20, 28, 0.84)),
+    linear-gradient(155.41deg, rgba(12, 48, 77, 0.7) 0.66%, rgba(21, 106, 165, 0.7) 41.4%, rgba(12, 48, 77, 0.7) 101.1%),
+    var(--background);
+  --bg-timer:
+    linear-gradient(rgba(26, 31, 38, 0.62), rgba(26, 31, 38, 0.62)),
+    linear-gradient(155.41deg, rgba(51, 100, 168, 0.7) 0.66%, rgba(2, 10, 21, 0.7) 41.4%, rgba(5, 18, 39, 0.7) 101.1%),
+    var(--background);
+  --bg-detail:
+    linear-gradient(rgba(26, 31, 38, 0.64), rgba(26, 31, 38, 0.64)),
+    var(--background);
+
+  /* ---------- 글꼴 ---------- */
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --lh: 1.3;
+
+  /* 2차 화면 글자 크기 — 새 화면 그림에서 잰 값이라 소수점이 있어요.
+     피그마에서 텍스트 스타일로 정리되면 그 값으로 바꾸면 돼요. */
+  --fs-title-lg: 26.6px;  /* 권한 안내 큰 제목 */
+  --fs-title: 22.4px;     /* 화면 제목 (2줄) */
+  --fs-section: 20px;     /* 소제목 (이렇게 인증돼요) */
+  --fs-item: 16.5px;      /* 카드 제목 */
+  --fs-body: 15.5px;      /* 본문 */
+  --fs-small: 14.4px;     /* 보조 글 · 링크 */
+  --fs-caption: 13.4px;   /* 설명 · 상태 */
+  --fs-micro: 12px;       /* 아주 작은 설명 */
+
+  /* ---------- 모서리 둥글기 ---------- */
+  --radius-12: 12px;   /* 버튼 · 타일 · 칩 */
+  --radius-16: 16px;   /* 일러스트 · 안내 상자 */
+  --radius-20: 20px;   /* 글라스 알약 */
+  --radius-24: 24px;   /* 카드 · 타이머 */
+  --radius-30: 30px;   /* 팝업 */
+  --radius-full: 999px;
+
+  /* ---------- 간격 ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* ---------- 그림자 ---------- */
+  --shadow-popup: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 0 6px rgba(240, 196, 213, 0.05);
+
+  /* ---------- 기기 크기 (iPhone 17 Pro) ---------- */
+  --device-w: 402px;
+  --device-h: 874px;
+}
+
+/* =========================================================
+   텍스트 스타일 — 피그마 이름 그대로 (크기/굵기)
+   R=Regular 400 · M=Medium 500 · SM=SemiBold 600 · B=Bold 700
+   ========================================================= */
+.t-10-r { font: 400 10px/var(--lh) var(--font); }
+.t-12-m { font: 500 12px/var(--lh) var(--font); }
+.t-12-sm { font: 600 12px/var(--lh) var(--font); }
+.t-12-b { font: 700 12px/var(--lh) var(--font); }
+.t-14-r { font: 400 14px/var(--lh) var(--font); }
+.t-14-m { font: 500 14px/var(--lh) var(--font); }
+.t-14-sm { font: 600 14px/var(--lh) var(--font); }
+.t-14-b { font: 700 14px/var(--lh) var(--font); }
+.t-16-sm { font: 600 16px/var(--lh) var(--font); }
+.t-16-b { font: 700 16px/var(--lh) var(--font); }
+.t-18-sm { font: 600 18px/var(--lh) var(--font); }
+.t-18-b { font: 700 18px/var(--lh) var(--font); }
+.t-20-b { font: 700 20px/var(--lh) var(--font); }
+.t-22-sm { font: 600 22px/var(--lh) var(--font); }
+.t-22-b { font: 700 22px/var(--lh) var(--font); }
+.t-24-sm { font: 600 24px/var(--lh) var(--font); }
+.t-num-48 { font: 700 48px/normal var(--font); font-variant-numeric: tabular-nums; }
+.t-num-64 { font: 700 64px/normal var(--font); font-variant-numeric: tabular-nums; }
+
+/* 글자 색 도우미 */
+.c-primary { color: var(--primary-600); }
+.c-secondary { color: var(--secondary-600); }
+.c-text { color: var(--text-primary); }
+.c-text-2 { color: var(--text-secondary); }
+.c-muted { color: var(--text-muted); }

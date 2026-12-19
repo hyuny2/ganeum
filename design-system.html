@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>가늠 디자인 시스템</title>
+  <meta name="claude:search" content="봉사자 앱 가늠의 디자인 시스템 문서예요. 색, 글자 크기, 모서리와 간격, 버튼과 카드 같은 부품, 아이콘과 3D 그림, 변경 기록을 모아 보여 줘요." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens-v2.css" />
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--background);
+      color: var(--text-primary);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .ds-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .ds-nav img { width: 55px; height: 26.4px; }
+    .ds-nav a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--text-secondary); text-decoration: none; font: 500 14px/1.3 var(--font); }
+    .ds-nav a:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+    .ds-nav .back { color: var(--primary-600); font-weight: 600; }
+    .ds-version { font: 500 12px/1.4 var(--font); color: var(--text-tertiary); }
+
+    main { padding: 48px 56px 120px; max-width: 1120px; }
+    header.hero { margin-bottom: 56px; }
+    header.hero h1 { margin: 0 0 12px; font: 700 40px/1.2 var(--font); }
+    header.hero p { margin: 0; color: var(--text-secondary); font: 400 16px/1.6 var(--font); max-width: 680px; }
+
+    section.ds { margin-bottom: 72px; }
+    .new-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: rgba(145, 207, 245, 0.15); color: var(--primary-600); font: 600 11px/1.5 var(--font); vertical-align: middle; }
+    .demo .demo__stage--v2 { background: var(--bg-app); flex-direction: column; align-items: flex-start; gap: 14px; }
+    .icons--3d .icon-cell img { width: 96px; height: 72px; object-fit: contain; }
+    section.ds > h2 { margin: 0 0 6px; font: 700 26px/1.3 var(--font); }
+    section.ds > p.lead { margin: 0 0 28px; color: var(--text-secondary); font: 400 15px/1.6 var(--font); }
+    h3.ds-sub { margin: 32px 0 14px; font: 600 16px/1.3 var(--font); color: var(--text-secondary); }
+
+    /* 색 견본 */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .swatch { border-radius: 14px; overflow: hidden; background: var(--surface-01); border: 1px solid var(--surface-02); }
+    .swatch__chip { height: 84px; }
+    .swatch__info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; }
+    .swatch__name { font: 600 13px/1.3 var(--font); }
+    .swatch__var, .swatch__val { font: 500 11px/1.3 ui-monospace, Consolas, monospace; color: var(--text-tertiary); }
+    .swatch--wide { grid-column: span 2; }
+
+    /* 표 */
+    table.spec { width: 100%; border-collapse: collapse; }
+    table.spec th, table.spec td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--surface-02); vertical-align: middle; }
+    table.spec th { font: 600 12px/1.3 var(--font); color: var(--text-tertiary); }
+    table.spec code, .code { font: 500 12px/1.4 ui-monospace, Consolas, monospace; color: var(--primary-300); }
+
+    /* 컴포넌트 미리보기 */
+    .demo {
+      border: 1px solid var(--surface-02);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .demo__stage {
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      background: var(--bg-home);
+    }
+    .demo__stage--photo {
+      position: relative;
+      height: 220px;
+      background: url("assets/view-street.png") center / cover;
+    }
+    .demo__stage--photo .pill,
+    .demo__stage--photo .warn-tag,
+    .demo__stage--photo .toolbar,
+    .demo__stage--photo .voice-card { position: absolute; }
+    .demo__meta { padding: 14px 18px; background: var(--surface-01); display: flex; flex-direction: column; gap: 6px; }
+    .demo__title { font: 600 15px/1.3 var(--font); }
+    .demo__desc { font: 400 13px/1.5 var(--font); color: var(--text-secondary); }
+    .demo__code { font: 500 12px/1.5 ui-monospace, Consolas, monospace; color: var(--primary-300); white-space: pre-wrap; }
+
+    .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+    .icon-cell { padding: 18px 8px 12px; border-radius: 14px; background: var(--surface-01); border: 1px solid var(--surface-02); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .icon-cell img { height: 22px; width: auto; }
+    .icon-cell span { font: 500 11px/1.3 ui-monospace, Consolas, monospace; color: var(--text-tertiary); }
+
+    .scale-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+    .radius-box { width: 88px; height: 64px; background: var(--surface-02); border: 1px solid var(--border-functional); }
+    .space-bar { height: 14px; background: var(--primary-600); border-radius: 3px; }
+    .scale-item { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; font: 500 12px/1.3 var(--font); color: var(--text-secondary); }
+
+    .log { border-left: 2px solid var(--surface-02); padding-left: 20px; display: flex; flex-direction: column; gap: 22px; }
+    .log h4 { margin: 0 0 6px; font: 700 15px/1.3 var(--font); }
+    .log h4 span { font-weight: 500; color: var(--text-tertiary); margin-left: 8px; }
+    .log ul { list-style: disc; padding-left: 18px; color: var(--text-secondary); font: 400 14px/1.7 var(--font); }
+  </style>
+</head>
+<body>
+  <nav class="ds-nav">
+    <img src="assets/logo.svg" alt="가늠" />
+    <div>
+      <a href="#color">색</a>
+      <a href="#type">글자</a>
+      <a href="#shape">모서리 · 간격 · 그림자</a>
+      <a href="#components">컴포넌트</a>
+      <a href="#icons">아이콘</a>
+      <a href="#changelog">변경 기록</a>
+    </div>
+    <a class="back" href="index.html">← 프로토타입으로</a>
+    <p class="ds-version">버전 <b id="ds-version">1.1.0</b><br />피그마 ‘가늠 UI 코드 구현’ 기준</p>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>가늠 디자인 시스템</h1>
+      <p>시각장애인의 버스 탑승을 돕는 봉사자 앱 ‘가늠’의 색, 글자, 부품을 모은 문서예요. 이 페이지의 색과 글자 값은 <code class="code">css/tokens.css</code>에서 바로 읽어 와서, 토큰 파일만 고치면 문서와 앱 화면이 함께 바뀝니다.</p>
+    </header>
+
+    <!-- ================= 색 ================= -->
+    <section class="ds" id="color">
+      <h2>색</h2>
+      <p class="lead">피그마 변수(Variables)의 이름과 값을 그대로 옮겼어요. 진한 남색 바탕 위에 하늘색(프라이머리)과 분홍(세컨더리)을 강조로 써요.</p>
+      <h3 class="ds-sub">프라이머리</h3>
+      <div class="swatches" data-swatches="primary-200 primary-300 primary-500 primary-600 primary-700 primary-900"></div>
+      <h3 class="ds-sub">세컨더리</h3>
+      <div class="swatches" data-swatches="secondary-200 secondary-300 secondary-500 secondary-600 secondary-700 secondary-900"></div>
+      <h3 class="ds-sub">그레이 스케일</h3>
+      <div class="swatches" data-swatches="background surface-01 surface-02 text-primary text-secondary text-tertiary border-functional"></div>
+      <h3 class="ds-sub">기타 · 그라데이션</h3>
+      <div class="swatches" data-swatches="surface-alt warning gd-01:wide gd-02:wide"></div>
+      <h3 class="ds-sub">화면에서 함께 쓰는 보조 색</h3>
+      <p class="lead" style="margin-top:-6px">피그마 변수에는 없지만 여러 화면에 반복해서 나와서 토큰으로 정리한 값이에요.</p>
+      <div class="swatches" data-swatches="accent-link tab-inactive text-muted text-on-glass chip-bg info-bg badge-bg glass-bg tool-on tool-off"></div>
+      <h3 class="ds-sub">2차 화면 색 <span class="new-tag">1.1.0</span></h3>
+      <p class="lead" style="margin-top:-6px">온보딩 · 설정 · 안내 화면에서 새로 나온 값이에요. 피그마 변수로 정리되면 그 이름으로 바꾸면 돼요.</p>
+      <div class="swatches" data-swatches="bg-app surface-03 surface-sheet surface-selected line line-strong divider text-placeholder map-bg map-range warn-card-bg warn-card-border"></div>
+    </section>
+
+    <!-- ================= 글자 ================= -->
+    <section class="ds" id="type">
+      <h2>글자</h2>
+      <p class="lead">글꼴은 <b>Pretendard</b> 하나, 줄 간격은 모두 130%예요. 이름은 피그마 텍스트 스타일과 같은 ‘크기/굵기’ 규칙을 따라요 (R 보통 · M 중간 · SM 약간 굵게 · B 굵게).</p>
+      <table class="spec" id="type-table">
+        <thead><tr><th style="width:120px">클래스</th><th>보기</th><th style="width:170px">값</th><th style="width:220px">쓰는 곳</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3 class="ds-sub">2차 화면 글자 크기 <span class="new-tag">1.1.0</span></h3>
+      <p class="lead" style="margin-top:-6px">새 화면 그림에서 잰 크기라 소수점이 있어요. <code class="code">var(--fs-item)</code>처럼 써요.</p>
+      <table class="spec" id="fs-table">
+        <thead><tr><th style="width:150px">토큰</th><th>보기</th><th style="width:170px">값</th><th style="width:220px">쓰는 곳</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ================= 모서리 · 간격 ================= -->
+    <section class="ds" id="shape">
+      <h2>모서리 · 간격 · 그림자</h2>
+      <p class="lead">둥근 정도는 부품 크기에 따라 5단계로 써요.</p>
+      <div class="scale-row" id="radius-row"></div>
+      <h3 class="ds-sub">간격</h3>
+      <div class="scale-row" id="space-row"></div>
+      <h3 class="ds-sub">그림자</h3>
+      <div class="scale-row">
+        <div class="scale-item"><div class="radius-box" style="border-radius:var(--radius-24); box-shadow:var(--shadow-popup); background:var(--surface-01)"></div>--shadow-popup</div>
+        <div class="scale-item"><div class="radius-box" style="border-radius:var(--radius-24); filter:drop-shadow(var(--shadow-card)); background:var(--surface-01)"></div>--shadow-card</div>
+      </div>
+    </section>
+
+    <!-- ================= 컴포넌트 ================= -->
+    <section class="ds" id="components">
+      <h2>컴포넌트</h2>
+      <p class="lead">아래 미리보기는 실제 앱과 같은 CSS(<code class="code">css/components.css</code>)로 그려져요. 눌러 볼 수도 있어요.</p>
+
+      <div class="demo">
+        <div class="demo__stage">
+          <button class="btn btn--primary" style="width:181px">시야 공유하기</button>
+          <button class="btn btn--secondary" style="width:181px">뒤로 가기</button>
+          <button class="btn btn--gradient" style="width:181px">3분 시작하기</button>
+          <button class="btn btn--md btn--secondary" style="width:135.7px">뒤로 가기</button>
+          <button class="btn btn--md btn--primary" style="width:135.7px">확인하기</button>
+          <button class="btn btn--sm btn--light">요청 확인하기</button>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">버튼 Button</p>
+          <p class="demo__desc">크기 3가지(lg 54 · md 46 · sm 36)와 색 4가지(primary · secondary · gradient · light). 한 화면에 ‘다음으로 가는’ 버튼은 하나만 primary나 gradient로 써요.</p>
+          <p class="demo__code">&lt;button class="btn btn--primary"&gt; · btn--secondary · btn--gradient · btn--light · btn--md · btn--sm</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage">
+          <div class="priority-card">
+            <img class="priority-card__glow" src="assets/glow.svg" alt="" />
+            <div class="priority-card__body">
+              <img class="priority-card__img" src="assets/3d-bus-shelter.png" alt="" />
+              <div class="priority-card__text">
+                <p class="priority-card__title">도움 우선순위설정</p>
+                <div><p class="priority-card__value">우선 노선순</p><p class="priority-card__desc">내 위치 기준 · 설정 노선순</p></div>
+              </div>
+            </div>
+            <span class="priority-card__change">변경 <img src="assets/icon-chevron-right.svg" alt="" /></span>
+          </div>
+          <div class="tile" style="width:143px; height:115px">
+            <img src="assets/icon-book.svg" alt="" width="43.683" height="41" />
+            <div class="tile__text"><p class="tile__label">올바른 안내 방법</p><p class="tile__title">안내 가이드</p></div>
+          </div>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">우선순위 카드 · 타일</p>
+          <p class="demo__desc">우선순위 카드는 ‘지역순 / 노선순’ 두 상태가 있어요 (3D 그림 · 문구가 바뀜). 타일은 홈 화면의 바로가기 칸이에요.</p>
+          <p class="demo__code">.priority-card · .tile (.tile__label / .tile__title)</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage">
+          <span class="badge">2분 전 요청</span>
+          <span class="meta">버스 도착 <strong>약 13분 후</strong></span>
+          <div class="chip-row"><span class="chip">거리 · 걸음 수</span><span class="chip">방향 · 좌우</span><span class="chip">보조 · 흰지팡이</span></div>
+          <ul class="info-box bullet-list" style="width:370px">
+            <li>3분 동안 이 요청은 나에게 맡겨져요</li>
+            <li class="is-accent">이용자의 대기 시간을 줄이기 위한 시간이에요.</li>
+          </ul>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">배지 · 메타 · 칩 · 점 목록 · 안내 상자</p>
+          <p class="demo__desc">배지는 시간이 급한 정보(분홍), 칩은 이용자의 안내 방식, 점 목록은 꼭 지킬 약속에 써요.</p>
+          <p class="demo__code">.badge · .meta &lt;strong&gt; · .chip-row .chip · .bullet-list (.is-accent) · .bullet-list--sm · .info-box</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage" style="background:var(--bg-timer)">
+          <div class="timer-display">
+            <img class="timer-display__frame timer-display__frame--outer" src="assets/timer-frame-outer.svg" alt="" />
+            <img class="timer-display__frame timer-display__frame--inner" src="assets/timer-frame-inner.svg" alt="" />
+            <p class="timer-display__time t-num-64">03<span class="colon">:</span>00</p>
+            <p class="timer-display__msg">이용자가 도움을 기다리고 있어<br />시간이 정해져 있어요</p>
+            <div class="timer-display__bar">
+              <div class="progress" style="--progress:1">
+                <img class="progress__track" src="assets/progress-track.svg" alt="" />
+                <img class="progress__glow" src="assets/progress-glow.svg" alt="" />
+                <div class="progress__fill-clip"><div><img class="progress__fill" src="assets/progress-fill.svg" alt="" /></div></div>
+              </div>
+            </div>
+            <p class="timer-display__hint">버튼을 누르면 시작돼요</p>
+          </div>
+          <div style="width:363px">
+            <div class="timer-compact">
+              <div class="timer-compact__inner">
+                <p class="timer-compact__time t-num-48">02:59</p>
+                <div class="progress-line" style="--progress:0.994">
+                  <div class="progress-line__track"></div>
+                  <div class="progress-line__clip"><img src="assets/progress-line.svg" alt="" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">타이머 Timer</p>
+          <p class="demo__desc">‘3분 알리미’의 큰 타이머와 ‘도움 상세’의 작은 타이머. 진행 막대는 <code class="code">--progress</code> 값(0~1)만큼 줄어들고, 30초 이하가 되면 숫자가 깜빡여요.</p>
+          <p class="demo__code">.timer-display · .timer-compact · style="--progress: 0.5"</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage" style="justify-content:center">
+          <div class="dialog" style="animation:none">
+            <img class="dialog__img" src="assets/illust-room.png" alt="" />
+            <div class="dialog__text">
+              <p class="dialog__title">시야를 확인해요</p>
+              <p class="dialog__desc">이용자가 바라보는 화면을 통해<br />주변 상황과 탑승 환경을 확인해 주세요.</p>
+            </div>
+            <div class="btn-pair btn-pair--sm">
+              <button class="btn btn--md btn--secondary">뒤로 가기</button>
+              <button class="btn btn--md btn--primary">확인하기</button>
+            </div>
+          </div>
+          <article class="request-card">
+            <div class="request-card__top">
+              <div class="request-card__badge-row"><span class="badge">2분 전 요청</span></div>
+              <div class="request-card__main">
+                <img class="request-card__img" src="assets/illust-bus-stop.png" alt="" />
+                <p class="request-card__title">이용자가<span class="c-primary"> 탄현동 근처</span>에서<br />안내를 기다리고 있어요</p>
+                <p class="meta">버스 도착 <strong>약 13분 후</strong></p>
+              </div>
+            </div>
+            <button class="btn btn--light btn--sm">요청 확인하기</button>
+          </article>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">팝업 Dialog · 요청 카드 Request card</p>
+          <p class="demo__desc">팝업은 그림 · 제목 · 설명 · 버튼 순서. 그림이나 버튼 없이도 써요(시야 연결 안내, 탑승 완료).</p>
+          <p class="demo__code">.dialog-layer &gt; .dialog (.dialog__img / .dialog__title / .dialog__desc) · .request-card</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage demo__stage--photo">
+          <div class="pill glass" style="left:24px; top:20px"><span class="pill__label">090 버스 도착까지 남은 시간</span><span class="pill__time">12:46</span></div>
+          <div class="warn-tag" style="left:24px; top:76px"><img src="assets/icon-warning.svg" alt="" />좌측 도로 주의!</div>
+          <div class="pill glass" style="left:24px; top:124px"><img src="assets/icon-bus.svg" alt="" width="16" height="16" />버스 정류장까지의 거리</div>
+          <div class="toolbar" style="right:24px; top:30px">
+            <button class="tool is-on"><span class="ic"><img src="assets/icon-voice.svg" alt="" width="19.9" height="18.24" /></span>음성</button>
+            <button class="tool"><span class="ic"><img src="assets/icon-guardian.svg" alt="" width="20" height="19" /></span>안내</button>
+          </div>
+          <p class="voice-card" style="top:auto; bottom:16px">좌측의 도로가 있어 위험하니 이용자분께 주의안내를 해주세요.</p>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">시야 공유(글라스) 부품</p>
+          <p class="demo__desc">이용자 시야 영상 위에 뜨는 반투명 부품들. 알약(남은 시간 · 토스트), 경고 꼬리표(노랑 Warning), 세로 툴바(켜짐 = 하늘색 40%), 음성 카드.</p>
+          <p class="demo__code">.pill.glass (.pill__label / .pill__time) · .warn-tag · .toolbar &gt; .tool(.is-on) · .voice-card</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage" style="padding:0; display:block; width:402px">
+          <div class="app-header">
+            <span class="app-header__back"><img src="assets/icon-back.svg" alt="" /></span>
+            <p class="app-header__title">도움 상세</p>
+          </div>
+          <nav class="tab-bar">
+            <span class="tab-bar__item is-selected"><img src="assets/tab-home.svg" alt="" />홈</span>
+            <span class="tab-bar__item"><img src="assets/tab-clock.svg" alt="" />기록</span>
+            <span class="tab-bar__item"><img src="assets/tab-user.svg" alt="" />등록</span>
+          </nav>
+          <div class="home-indicator"></div>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">헤더 · 탭바 · 홈 인디케이터</p>
+          <p class="demo__desc">선택된 탭은 <code class="code">--accent-link</code>, 나머지는 <code class="code">--tab-inactive</code>.</p>
+          <p class="demo__code">.app-header (.app-header__back / __title / __logo) · .tab-bar .tab-bar__item.is-selected · .home-indicator</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage demo__stage--v2">
+          <div class="v2-card row-card" style="position:relative;left:0;width:352px">
+            <img class="row-card__icon" src="assets/v2/env-wifi.png" alt="" />
+            <div class="row-card__text"><p class="row-card__title">네트워크</p><p class="row-card__desc">Wi-Fi · 시야 영상이 끊기지 않아요</p></div>
+            <span class="row-card__state">정상</span>
+          </div>
+          <div class="v2-card row-card env-card is-warn" style="position:relative;left:0;width:352px">
+            <img class="row-card__icon" src="assets/v2/env-rotate.png" alt="" />
+            <div class="row-card__text"><p class="row-card__title">화면 회전</p><p class="row-card__desc">회전 잠금을 풀어 주세요</p></div>
+            <span class="row-card__state">확인 필요</span>
+          </div>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">한 줄 카드 <span class="new-tag">1.1.0</span></p>
+          <p class="demo__desc">환경 점검의 항목 카드. 확인이 필요하면 <code class="code">.is-warn</code>로 분홍 테두리가 붙어요.</p>
+          <p class="demo__code">.v2-card.row-card (.row-card__icon / __title / __desc / __state) · .is-warn</p>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="demo__stage demo__stage--v2" id="v2-controls">
+          <div style="display:flex;gap:14px;align-items:center">
+            <span class="check is-on" data-demo-toggle></span><span class="check" data-demo-toggle></span>
+            <span class="radio is-on" data-demo-toggle></span><span class="radio" data-demo-toggle></span>
+            <span class="radio radio--lg is-on" data-demo-toggle></span>
+          </div>
+          <div style="display:flex;gap:8.5px;flex-wrap:wrap">
+            <span class="pick-chip pick-chip--route">090<span class="pick-chip__x">×</span></span>
+            <span class="pick-chip">탄현동<span class="pick-chip__x">×</span></span>
+            <button class="pick-chip pick-chip--add">+ 지역 추가</button>
+          </div>
+          <div style="display:flex;gap:8.5px">
+            <button class="seg is-on" data-demo-seg>기본 원칙</button><button class="seg" data-demo-seg>방향·거리</button><button class="seg" data-demo-seg>위험</button>
+          </div>
+          <div class="dots"><i class="is-on"></i><i></i><i></i></div>
+        </div>
+        <div class="demo__meta">
+          <p class="demo__title">고르기 부품 <span class="new-tag">1.1.0</span></p>
+          <p class="demo__desc">체크 상자 · 라디오 · 알약 칩 · 탭 알약 · 페이지 점. 눌러 보면 켜고 꺼져요.</p>
+          <p class="demo__code">.check.is-on · .radio(.radio--lg).is-on · .pick-chip(--route / --add) · .seg.is-on · .dots i.is-on</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 아이콘 ================= -->
+    <section class="ds" id="icons">
+      <h2>아이콘</h2>
+      <p class="lead">피그마 ‘ganeum_round_icons_sheet’의 둥근 아이콘 17개. 파일은 <code class="code">assets/icons/</code>에 있어요.</p>
+      <div class="icons" id="icon-grid"></div>
+      <h3 class="ds-sub">3D 그림 <span class="new-tag">1.1.0</span></h3>
+      <p class="lead" style="margin-top:-6px">온보딩에 쓰는 유리 느낌 3D 그림. 파일은 <code class="code">assets/v2/</code>에 있어요 (배경 투명).</p>
+      <div class="icons icons--3d">
+        <div class="icon-cell"><img src="assets/v2/3d-glasses.png" alt="" /><span>3d-glasses</span></div>
+        <div class="icon-cell"><img src="assets/v2/3d-phone.png" alt="" /><span>3d-phone</span></div>
+        <div class="icon-cell"><img src="assets/v2/3d-stopwatch.png" alt="" /><span>3d-stopwatch</span></div>
+        <div class="icon-cell"><img src="assets/v2/3d-headphones.png" alt="" /><span>3d-headphones</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 변경 기록 ================= -->
+    <section class="ds" id="changelog">
+      <h2>변경 기록</h2>
+      <p class="lead">디자인 시스템이 바뀔 때마다 여기에 적어요. 무엇을, 왜 바꿨는지 남겨 두면 나중에 돌아보기 쉬워요.</p>
+      <div class="log">
+        <div>
+          <h4>1.1.0 <span>2026-12-18 · 새 화면 13장 추가</span></h4>
+          <ul>
+            <li>스플래시 · 온보딩 3장 · 권한 안내 · 새 홈 · 도움 우선순위(지역/노선, 지역 고르기 시트) · 안내 가이드 · 1365 봉사시간 · 환경 점검 화면 추가</li>
+            <li>2차 화면 색 12개 추가 (바탕 <code>#111925</code>, 아이콘 칸 <code>#2E3A47</code>, 테두리 <code>#3A4150</code> 등) — 피그마 변수에는 아직 없음</li>
+            <li>2차 화면 글자 크기 8단계 추가 (<code>--fs-title</code> 22.4px 등, 그림에서 잰 값)</li>
+            <li>새 부품: 한 줄 카드, 체크 상자, 라디오, 알약 칩, 탭 알약, 페이지 점, 검색창, 아래 시트</li>
+            <li>3D 그림 4개, 스플래시 전용 로고(늠의 ㅁ이 네모 · 진한 파랑 점) 추가</li>
+            <li>홈 디자인 교체: 인사 문구 → 캐릭터 배너, 탭바 ‘내 정보’ → ‘등록’</li>
+          </ul>
+        </div>
+        <div>
+          <h4>1.0.0 <span>2026-12-18 · 피그마에서 처음 옮김</span></h4>
+          <ul>
+            <li>피그마 변수 20개(프라이머리 6 · 세컨더리 6 · 그레이 7 · Warning)와 텍스트 스타일 16개를 토큰으로 옮김 (타이머 숫자용 2개 추가)</li>
+            <li>피그마에 값이 비어 있던 GD 01 · GD 02 그라데이션을 화면에서 쓰인 색으로 채움</li>
+            <li>여러 화면에 반복된 값(링크 파랑, 글라스 바탕, 칩 바탕 등)을 보조 색 토큰으로 정리</li>
+            <li>기본 버튼 글자색이 화면마다 #1D202B / #292D3A로 달랐던 것을 Surface 01 하나로 통일</li>
+            <li>반복되는 부품을 컴포넌트로 정리, 아이콘 17개 이름 붙여 정리</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const css = getComputedStyle(document.documentElement);
+      const val = (name) => css.getPropertyValue("--" + name).trim();
+      const NAMES = {
+        "primary-200": "Primary 200", "primary-300": "Primary 300", "primary-500": "Primary 500", "primary-600": "Primary 600", "primary-700": "Primary 700", "primary-900": "Primary 900",
+        "secondary-200": "Secondary 200", "secondary-300": "Secondary 300", "secondary-500": "Secondary 500", "secondary-600": "Secondary 600", "secondary-700": "Secondary 700", "secondary-900": "Secondary 900",
+        "background": "Background", "surface-01": "Surface 01", "surface-02": "Surface 02", "text-primary": "Primary Text", "text-secondary": "Secondary Text", "text-tertiary": "Tertiary Text", "border-functional": "Functional Border",
+        "surface-alt": "Surface Alt", "warning": "Warning", "gd-01": "GD 01", "gd-02": "GD 02",
+        "bg-app": "설정 화면 바탕", "surface-03": "아이콘 칸 · 칩", "surface-sheet": "시트 바탕", "surface-selected": "시트 선택 항목", "line": "테두리", "line-strong": "꺼진 체크 테두리", "divider": "목록 구분선", "text-placeholder": "검색 안내 글자", "map-bg": "지도 자리", "map-range": "지도 반경", "warn-card-bg": "확인 필요 카드", "warn-card-border": "확인 필요 테두리",
+        "accent-link": "링크 · 선택 탭", "tab-inactive": "선택 안 된 탭", "text-muted": "작은 안내 글자", "text-on-glass": "영상 위 글자", "chip-bg": "칩 바탕", "info-bg": "안내 상자 바탕", "badge-bg": "배지 바탕", "glass-bg": "글라스 바탕", "tool-on": "툴 켜짐", "tool-off": "툴 꺼짐",
+      };
+
+      // 색 견본 — tokens.css 값을 읽어서 그려요
+      document.querySelectorAll("[data-swatches]").forEach((box) => {
+        box.innerHTML = box.dataset.swatches.split(" ").map((entry) => {
+          const [name, mod] = entry.split(":");
+          const v = val(name);
+          const short = v.startsWith("linear") ? "그라데이션" : v;
+          return `<div class="swatch ${mod === "wide" ? "swatch--wide" : ""}">
+            <div class="swatch__chip" style="background:var(--${name})"></div>
+            <div class="swatch__info"><span class="swatch__name">${NAMES[name] || name}</span><span class="swatch__var">--${name}</span><span class="swatch__val">${short}</span></div>
+          </div>`;
+        }).join("");
+      });
+
+      // 글자 표 — 실제 계산된 값으로 표시
+      const TYPES = [
+        ["t-num-64", "03:00", "큰 타이머 숫자"], ["t-num-48", "02:59", "작은 타이머 숫자"],
+        ["t-24-sm", "모든 준비가 되었다면,", "화면 제목"], ["t-22-b", "시야를 확인해요", "팝업 제목"], ["t-22-sm", "탄현동에서 도움이 필요해요", "소제목"],
+        ["t-20-b", "봉사 시작하기", "큰 버튼 · 헤더 제목"], ["t-18-b", "도움 우선순위설정", "카드 제목"], ["t-18-sm", "확인하기", "중간 버튼"],
+        ["t-16-b", "안내 가이드", "타일 제목"], ["t-16-sm", "우선 지역순", "작은 버튼 · 값"], ["t-14-b", "090번", "글라스 강조"],
+        ["t-14-sm", "버스 노선", "음성 카드 · 라벨"], ["t-14-m", "3분 동안 이 요청은 나에게 맡겨져요", "목록 · 토스트"], ["t-14-r", "1365 봉사시간 인증 안내", "설명"],
+        ["t-12-b", "좌측 도로 주의!", "경고 꼬리표"], ["t-12-sm", "2분 전 요청", "배지 · 칩"], ["t-12-m", "버스 도착", "탭 · 작은 라벨"], ["t-10-r", "내 위치 기준 · 가까운 지역먼저", "아주 작은 설명"],
+      ];
+      const tbody = document.querySelector("#type-table tbody");
+      tbody.innerHTML = TYPES.map(([cls, sample, use]) => `<tr><td><code>.${cls}</code></td><td><span class="${cls}">${sample}</span></td><td class="code" data-spec="${cls}"></td><td style="color:var(--text-secondary);font-size:13px">${use}</td></tr>`).join("");
+      tbody.querySelectorAll("[data-spec]").forEach((td) => {
+        const s = getComputedStyle(td.parentElement.querySelector("span"));
+        td.textContent = `${parseFloat(s.fontSize)}px · ${s.fontWeight}`;
+      });
+
+      // 2차 화면 글자 크기
+      const FS = [
+        ["fs-title-lg", 700, "세 가지 권한이 필요해요", "권한 안내 큰 제목"], ["fs-title", 700, "어떤 요청을 먼저 받을까요?", "화면 제목"],
+        ["fs-section", 700, "이렇게 인증돼요", "소제목"], ["fs-item", 700, "내 위치 기준으로 받기", "카드 제목"],
+        ["fs-body", 400, "고른 기준에 맞는 요청이 먼저 도착해요.", "본문"], ["fs-small", 400, "지역 설정 ›", "보조 글 · 링크"],
+        ["fs-caption", 400, "지금 있는 곳 주변의 요청을 먼저 받아요", "설명 · 상태"], ["fs-micro", 400, "이용자의 목소리가 들리는지 확인해요", "아주 작은 설명"],
+      ];
+      document.querySelector("#fs-table tbody").innerHTML = FS.map(([n, w, sample, use]) =>
+        `<tr><td><code>--${n}</code></td><td><span style="font:${w} var(--${n})/1.3 var(--font)">${sample}</span></td><td class="code">${val(n)} · ${w}</td><td style="color:var(--text-secondary);font-size:13px">${use}</td></tr>`).join("");
+
+      // 고르기 부품 눌러 보기
+      document.querySelectorAll("[data-demo-toggle]").forEach((el) => el.addEventListener("click", () => el.classList.toggle("is-on")));
+      document.querySelectorAll("[data-demo-seg]").forEach((el) => el.addEventListener("click", () => {
+        document.querySelectorAll("[data-demo-seg]").forEach((b) => b.classList.toggle("is-on", b === el));
+      }));
+
+      // 모서리 · 간격
+      document.getElementById("radius-row").innerHTML = ["12", "16", "20", "24", "30"].map((r) =>
+        `<div class="scale-item"><div class="radius-box" style="border-radius:var(--radius-${r})"></div>--radius-${r}</div>`).join("");
+      document.getElementById("space-row").innerHTML = ["4", "8", "12", "16", "24", "32"].map((s) =>
+        `<div class="scale-item"><div class="space-bar" style="width:var(--space-${s})"></div>--space-${s}</div>`).join("");
+
+      // 아이콘
+      const ICONS = ["home", "history", "profile", "search", "notification", "settings", "back", "favorite", "help", "warning", "bus", "bus-stop", "voice", "guardian", "accessibility", "book", "headphones"];
+      document.getElementById("icon-grid").innerHTML = ICONS.map((n) => `<div class="icon-cell"><img src="assets/icons/${n}.svg" alt="" /><span>${n}</span></div>`).join("");
+    })();
+  </script>
+</body>
+</html>

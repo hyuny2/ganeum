@@ -1,0 +1,272 @@
+/* =========================================================
+   가늠 화면 배치 (Screens)
+   세로 화면 402×874 · 가로(시야 공유) 화면 874×402
+   ========================================================= */
+
+/* ---------- 바깥 페이지 (프로토타입 보기 화면) ---------- */
+html, body { height: 100%; margin: 0; }
+body.proto {
+  font-family: var(--font);
+  background: #0b0c11;
+  color: var(--text-primary);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+}
+.proto-nav {
+  padding: 28px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.proto-nav__brand { display: flex; align-items: center; gap: 10px; }
+.proto-nav__brand img { width: 55px; height: 26.4px; }
+.proto-nav__brand span { font: 500 12px/1.3 var(--font); color: var(--text-tertiary); }
+.proto-nav h2 { font: 600 12px/1.3 var(--font); color: var(--text-tertiary); letter-spacing: 0.04em; margin-bottom: 8px; }
+.proto-nav ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; counter-reset: step; }
+.proto-nav li button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font: 500 14px/1.3 var(--font);
+  color: var(--text-secondary);
+}
+.proto-nav li button::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 600 11px/1 var(--font);
+  background: var(--surface-02);
+  color: var(--text-secondary);
+}
+.proto-nav li button:hover { background: rgba(255, 255, 255, 0.04); }
+.proto-nav li button.is-current { background: rgba(145, 207, 245, 0.12); color: var(--text-primary); }
+.proto-nav li button.is-current::before { background: var(--primary-600); color: var(--surface-01); }
+.proto-nav__tip { font: 400 12px/1.5 var(--font); color: var(--text-tertiary); }
+.proto-nav__tip kbd { font: 600 11px/1 var(--font); padding: 2px 5px; border-radius: 4px; background: var(--surface-02); color: var(--text-secondary); }
+.proto-nav__link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-01);
+  border: 1px solid var(--surface-02);
+  color: var(--primary-600);
+  font: 600 14px/1.3 var(--font);
+  text-decoration: none;
+}
+.proto-nav__link:hover { border-color: var(--primary-600); }
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 50%, #161a26 0%, #0b0c11 100%);
+}
+
+/* ---------- 기기 틀 ---------- */
+.device {
+  position: relative;
+  width: var(--device-w);
+  height: var(--device-h);
+  border-radius: 56px;
+  overflow: hidden;
+  background: var(--background);
+  box-shadow: 0 0 0 10px #1a1c22, 0 0 0 11px #2a2d36, 0 40px 80px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--fit, 1));
+  transition: width 0.35s ease, height 0.35s ease, border-radius 0.35s ease;
+}
+.device.is-landscape { width: var(--device-h); height: var(--device-w); border-radius: 48px; }
+
+/* ---------- 화면 공통 ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--text-primary);
+}
+.screen.is-active { display: block; animation: fade-in 0.25s ease; }
+.screen--portrait { width: 402px; height: 874px; }
+.screen--landscape { width: 874px; height: 402px; background: #101620; }
+
+.screen-top { position: absolute; left: 0; top: 0; width: 100%; z-index: 5; }
+.screen-bottom { position: absolute; left: 0; bottom: 0; width: 100%; z-index: 5; }
+
+/* 배경의 흐릿한 빛 동그라미 */
+.orb { position: absolute; width: 297px; height: 297px; pointer-events: none; }
+.orb img { position: absolute; inset: -47.91%; width: 195.82%; height: 195.82%; max-width: none; }
+.orb--a { left: 260px; top: 273px; }
+.orb--b { left: -108px; top: 143px; }
+
+.bg-home { background: var(--bg-home); }
+.bg-timer { background: var(--bg-timer); }
+.bg-detail { background: var(--bg-detail); }
+
+.screen-title { font: 600 24px/1.3 var(--font); color: var(--text-primary); }
+
+/* =========================================================
+   1. 홈
+   ========================================================= */
+.home-main {
+  position: absolute;
+  left: 16px;
+  top: 151px;
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.home-grid { display: flex; flex-direction: column; gap: 12px; }
+.home-tiles { display: flex; gap: 14px; align-items: center; }
+.tile--hero { width: 203px; height: 243px; justify-content: flex-start; padding-top: 21.5px; }
+.tile--hero img { width: 119px; height: 119px; object-fit: cover; }
+.tile--hero .tile__text { width: 149px; }
+.home-tiles__col { width: 143px; display: flex; flex-direction: column; gap: 14px; }
+.tile--sm { width: 143px; height: 115px; }
+.tile--sm .tile__text { width: 113px; }
+
+.home-cta {
+  position: absolute;
+  left: 16px;
+  top: 627px;
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.home-cta .screen-title { width: 100%; }
+.home-cta .btn { width: 360px; }
+
+/* =========================================================
+   2. 도움 요청 (봉사중)
+   ========================================================= */
+.request-title { position: absolute; left: 18px; top: 141px; width: 365px; }
+.request-card-wrap { position: absolute; left: 46.5px; top: 227px; }
+.request-back { position: absolute; left: 21px; top: 705px; width: 360px; }
+
+/* =========================================================
+   3. 3분 알리미
+   ========================================================= */
+.timer-main {
+  position: absolute;
+  left: 16px;
+  top: 141px;
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.timer-main__body { display: flex; flex-direction: column; gap: 24px; }
+.timer-main .info-box { height: 105px; display: flex; flex-direction: column; justify-content: center; }
+.timer-start { position: absolute; left: 16px; top: 705px; width: 370px; }
+
+/* =========================================================
+   4. 도움 상세
+   ========================================================= */
+.detail-main {
+  position: absolute;
+  left: 19.5px;
+  top: 114px;
+  width: 363px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.detail-main__top { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.detail-main__body { width: 332.5px; display: flex; flex-direction: column; gap: 24px; }
+.detail-where { display: flex; flex-direction: column; gap: 12px; }
+.detail-where__title { font: 600 22px/1.3 var(--font); text-align: center; }
+.detail-where__row { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.detail-where__img { position: relative; width: 143px; height: 108px; border-radius: var(--radius-12); overflow: hidden; }
+.detail-where__img img { position: absolute; left: -16.99%; top: -11.05%; width: 127.72%; height: 126.83%; max-width: none; }
+
+.bus-facts { width: 149px; display: flex; flex-direction: column; gap: 2px; }
+.bus-facts__row { display: grid; grid-template-columns: 87px 1fr; align-items: center; height: 34px; font: 500 14px/1.3 var(--font); }
+.bus-facts__row dt { padding-left: 14px; font-weight: 600; color: var(--primary-600); }
+.bus-facts__row dd { margin: 0; text-align: center; color: var(--text-primary); white-space: nowrap; }
+
+.guideline {
+  height: 189px;
+  padding: 16px;
+  border-radius: var(--radius-12);
+  background: var(--info-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guideline__inner { width: 274px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.guideline__head { width: 259px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.guideline__label { text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.guideline__label p:first-child { font: 400 14px/1.3 var(--font); color: var(--text-secondary); }
+.guideline__label p:last-child { font: 700 16px/1.3 var(--font); color: var(--primary-600); }
+.guideline .bullet-list { width: 100%; }
+
+.detail-actions { position: absolute; left: 16px; top: 737px; }
+
+/* =========================================================
+   5~11. 시야 공유 (가로)
+   ========================================================= */
+.view-video { position: absolute; inset: 0; overflow: hidden; cursor: pointer; }
+.view-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.view-video::after { content: ""; position: absolute; inset: 0; background: rgba(2, 10, 31, 0.15); }
+.view-video--door img { left: -0.09%; top: -197.9%; width: 100.09%; height: 471.22%; object-fit: fill; }
+.view-video--door::after { display: none; }
+.view-video--dark::after { background: rgba(4, 4, 16, 0.64); }
+
+.ar { position: absolute; pointer-events: none; transition: opacity 0.2s ease; }
+.screen.ar-off .ar { opacity: 0; }
+
+.guide-line { left: 470px; top: 137px; width: 40px; height: 264px; }
+.guide-line img { width: 41.977px; height: 264.3px; max-width: none; }
+.guide-line--short { left: 409px; top: 180px; width: 55.817px; height: 57.932px; display: grid; place-items: center; }
+.guide-line--short div { width: 10.587px; height: 69.872px; transform: rotate(-43.55deg); }
+.guide-line--short img { width: 12.565px; height: 70.17px; max-width: none; }
+.danger-zone { left: 83px; top: 199px; width: 312px; height: 121.5px; }
+.danger-zone img { position: absolute; left: -1.59px; top: -0.51px; width: 314.84px; height: 122.57px; max-width: none; }
+
+.toast-stack { position: absolute; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.toast-stack .pill { position: relative; }
+.pill .ic-bus { width: 16px; height: 16px; }
+.pill .ic-stop { position: relative; width: 24px; height: 24px; overflow: hidden; }
+.pill .ic-stop img { position: absolute; inset: 8.33% 16.67%; width: 66.66%; height: 83.34%; }
+.pill .ic-dir { width: 14.406px; height: 15.997px; display: grid; place-items: center; }
+.pill .ic-dir img { width: 16px; height: 14px; transform: rotate(79.22deg); max-width: none; }
+
+.view-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font: 500 11px/1.3 var(--font);
+  color: rgba(241, 246, 250, 0.55);
+  pointer-events: none;
+}
+
+/* ---------- 비교용 모드 (?shot) : 기기만 실제 크기로 ---------- */
+body.shot { display: block; background: #000; overflow: hidden; }
+.shot .proto-nav { display: none; }
+.shot .stage { display: block; height: 100%; background: none; }
+.shot .device { left: 0; top: 0; border-radius: 0; box-shadow: none; transform: none; transition: none; }
+
+/* 왼쪽 화면 목록의 묶음 제목 */
+.proto-nav li.proto-nav__group { margin: 12px 0 4px 10px; font: 600 11px/1.3 var(--font); color: var(--text-tertiary); letter-spacing: 0.04em; }
+.proto-nav li.proto-nav__group:first-child { margin-top: 0; }
+.shot *, .shot *::before, .shot *::after { animation: none !important; transition: none !important; }
+.proto-nav { scrollbar-width: thin; scrollbar-color: #2a2d36 transparent; }

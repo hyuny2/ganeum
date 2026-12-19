@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>가늠 — 봉사자 앱 프로토타입</title>
+  <meta name="claude:search" content="시각장애인의 버스 탑승을 돕는 봉사자 앱 가늠의 클릭형 프로토타입이에요. 스플래시, 온보딩, 홈, 도움 우선순위 설정, 안내 가이드, 도움 요청과 시야 공유 화면을 휴대폰 틀 안에서 눌러 보며 넘겨 볼 수 있어요. 어두운 남색 바탕에 하늘색 강조를 쓴 모바일 앱 목업이에요." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/screens-v2.css" />
+</head>
+<body class="proto">
+
+  <!-- ============ 왼쪽: 화면 목록 ============ -->
+  <nav class="proto-nav" aria-label="화면 목록">
+    <div class="proto-nav__brand">
+      <img src="assets/logo.svg" alt="가늠" />
+      <span>봉사자 앱 프로토타입</span>
+    </div>
+    <div>
+      <h2>흐름</h2>
+      <ol id="flow-list"></ol>
+    </div>
+    <p class="proto-nav__tip">
+      화면 속 버튼을 눌러 진행해요. 시야 공유 화면에서는 영상을 누르면 다음 장면으로 넘어가요.<br />
+      <kbd>←</kbd> <kbd>→</kbd> 키로도 이동할 수 있어요.
+    </p>
+    <a class="proto-nav__link" href="design-system.html">디자인 시스템 보기 →</a>
+  </nav>
+
+  <!-- ============ 가운데: 기기 ============ -->
+  <main class="stage">
+    <div class="device" id="device">
+
+      <!-- ===== 0-1. 스플래시 ===== -->
+      <section class="screen screen--portrait splash" data-screen="splash" data-title="스플래시" data-group="시작하기" data-next="onboard1" data-action="next">
+        <img class="splash__logo" src="assets/v2/logo-splash.svg" alt="가늠" width="54.9997" height="26.3998" />
+        <p class="splash__tag">서로를 가늠하고, 서로에게 닿다</p>
+      </section>
+
+      <!-- ===== 0-2. 온보딩 1 ===== -->
+      <section class="screen screen--portrait bg-onboard onboard" data-screen="onboard1" data-title="온보딩 1" data-next="onboard2" data-prev="splash">
+        <div class="screen-top"><div data-include="status-bar"></div></div>
+        <div class="onboard__track" data-swipe>
+          <p class="onboard__title">이용자의 시야를 보며<br />다음 행동을 알려요</p>
+          <p class="onboard__sub">정류장 위치, 버스 도착, 탑승 문을<br />차례로 안내해요</p>
+          <img class="onboard__img onboard__img--glasses" src="assets/v2/3d-glasses.png" alt="" />
+        </div>
+        <div class="dots"><i class="is-on" data-go="onboard1"></i><i data-go="onboard2"></i><i data-go="onboard3"></i></div>
+      </section>
+
+      <!-- ===== 0-3. 온보딩 2 ===== -->
+      <section class="screen screen--portrait bg-onboard onboard" data-screen="onboard2" data-title="온보딩 2" data-next="onboard3" data-prev="onboard1">
+        <div class="screen-top"><div data-include="status-bar"></div></div>
+        <div class="onboard__track" data-swipe>
+          <p class="onboard__title">멀리서도 시각장애인의<br />버스이용을 도울 수 있어요</p>
+          <p class="onboard__sub">이용자의 시야를 봉사자와 연결해<br />정류장에서 버스에 오르기까지 함께해요</p>
+          <img class="onboard__img onboard__img--phone" src="assets/v2/3d-phone.png" alt="" />
+        </div>
+        <div class="dots"><i data-go="onboard1"></i><i class="is-on" data-go="onboard2"></i><i data-go="onboard3"></i></div>
+      </section>
+
+      <!-- ===== 0-4. 온보딩 3 ===== -->
+      <section class="screen screen--portrait bg-onboard onboard" data-screen="onboard3" data-title="온보딩 3" data-prev="onboard2">
+        <div class="screen-top"><div data-include="status-bar"></div></div>
+        <div class="onboard__track" data-swipe>
+          <p class="onboard__title">요청이 오면 3분 동안<br />상황을 보고 설정해요</p>
+          <p class="onboard__sub">봉사 중일 때만 요청을 받고,<br />도울 수 있을 때 도와드려요</p>
+          <img class="onboard__img onboard__img--watch" src="assets/v2/3d-stopwatch.png" alt="" />
+        </div>
+        <div class="dots"><i data-go="onboard1"></i><i data-go="onboard2"></i><i class="is-on" data-go="onboard3"></i></div>
+        <button class="btn btn--primary v2-cta" data-go="permissions">봉사 시작하기</button>
+      </section>
+
+      <!-- ===== 0-5. 권한 안내 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="permissions" data-title="권한 안내" data-prev="onboard3">
+        <div class="screen-top"><div data-include="status-bar"></div></div>
+        <p class="perm__title">봉사를 시작하려면<br />세 가지 권한이 필요해요</p>
+        <p class="perm__desc">이용자를 안전하게 돕는 데에만 사용해요.</p>
+        <div class="v2-card perm-card" style="top:273.5px">
+          <span class="perm-card__well"><img src="assets/v2/perm-bell.png" alt="" /></span>
+          <div><p class="perm-card__title">알림 <span class="perm-card__tag">필수</span></p><p class="perm-card__desc">요청이 도착하면 바로 알려드려요</p></div>
+        </div>
+        <div class="v2-card perm-card" style="top:372.5px">
+          <span class="perm-card__well"><img src="assets/v2/perm-speaker.png" alt="" /></span>
+          <div><p class="perm-card__title">마이크 <span class="perm-card__tag">필수</span></p><p class="perm-card__desc">이용자에게 목소리로 안내해요</p></div>
+        </div>
+        <div class="v2-card perm-card" style="top:471.5px">
+          <span class="perm-card__well"><img src="assets/v2/perm-pin.png" alt="" /></span>
+          <div><p class="perm-card__title">위치 <span class="perm-card__tag perm-card__tag--opt">선택</span></p><p class="perm-card__desc">가까운 지역의 요청을 먼저 받아요</p></div>
+        </div>
+        <p class="perm__note">권한은 설정에서 언제든 바꿀 수 있어요.</p>
+        <button class="btn btn--primary v2-cta" data-go="home">홈으로 이동</button>
+      </section>
+
+      <!-- ===== 1. 홈 ===== -->
+      <section class="screen screen--portrait bg-home home-v2" data-screen="home" data-title="홈" data-group="홈 · 준비">
+        <div class="orb orb--a"><img src="assets/ellipse-a1.svg" alt="" /></div>
+        <div class="orb orb--b"><img src="assets/ellipse-b1.svg" alt="" /></div>
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header"><img src="assets/header-logo-home.svg" alt="가늠" width="402" height="44" /></div>
+        </div>
+
+        <div class="home-banner">
+          <img class="home-banner__mascot" src="assets/v2/mascot.png" alt="흰지팡이를 든 가늠 캐릭터" />
+          <p class="home-banner__title">오늘도 누군가의<br />버스 탑승을 함께해요</p>
+          <p class="home-banner__sub">가까운 요청부터 먼저 알려드려요</p>
+          <div class="dots"><i class="is-on"></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="home-main">
+          <div class="home-grid">
+            <div class="priority-card" id="priority-card" data-go="priority">
+              <img class="priority-card__glow" src="assets/glow.svg" alt="" />
+              <div class="priority-card__body">
+                <img class="priority-card__img" data-priority="img" src="assets/3d-map-pin.png" alt="" />
+                <div class="priority-card__text">
+                  <p class="priority-card__title">도움 우선순위설정</p>
+                  <div>
+                    <p class="priority-card__value" data-priority="value">우선 지역순</p>
+                    <p class="priority-card__desc" data-priority="desc">내 위치 기준 · 가까운 지역먼저</p>
+                  </div>
+                </div>
+              </div>
+              <button class="priority-card__change" data-go="priority" aria-label="도움 우선순위 변경">
+                변경 <img src="assets/icon-chevron-right.svg" alt="" />
+              </button>
+            </div>
+
+            <div class="home-tiles">
+              <div class="tile tile--hero" data-go="vol1365" role="button" tabindex="0">
+                <img class="tile__art" src="assets/v2/heart-hands-pastel.png" alt="" />
+                <div class="tile__text">
+                  <p class="tile__label">1365 봉사시간 인증 안내</p>
+                  <p class="tile__title">함께한 시간이<br />가치 있는기록으로</p>
+                </div>
+              </div>
+              <div class="home-tiles__col">
+                <div class="tile tile--sm" data-go="guide" role="button" tabindex="0">
+                  <img src="assets/icon-book.svg" alt="" width="43.683" height="41" />
+                  <div class="tile__text">
+                    <p class="tile__label">올바른 안내 방법</p>
+                    <p class="tile__title">안내 가이드</p>
+                  </div>
+                </div>
+                <div class="tile tile--sm" data-go="envcheck" role="button" tabindex="0">
+                  <img src="assets/icon-headphones.svg" alt="" width="43.903" height="39.513" />
+                  <div class="tile__text">
+                    <p class="tile__label">마이크 및 연결설정</p>
+                    <p class="tile__title">환경 점검</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary v2-cta" data-go="request">봉사 시작하기</button>
+
+        <div class="screen-bottom">
+          <div data-include="tab-bar"></div>
+          <div class="home-indicator"></div>
+        </div>
+      </section>
+
+      <!-- ===== 1-1. 도움 우선순위 설정 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="priority" data-title="도움 우선순위" data-prev="home">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="home" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">도움 우선순위설정</p>
+          </div>
+        </div>
+        <p class="v2-title">어떤 요청을<br />먼저 받을까요?</p>
+        <p class="v2-desc prio__desc">고른 기준에 맞는 요청이 먼저 도착해요.<br />다른 요청도 그다음 순서로 받을 수 있어요.</p>
+
+        <div class="v2-card prio-card" style="top:272px" data-action="pick-priority" data-value="region" role="radio" tabindex="0">
+          <div class="prio-card__top">
+            <span class="radio"></span>
+            <img class="prio-card__img" src="assets/3d-map-pin.png" alt="" />
+            <div class="prio-card__text"><p class="prio-card__title">우선 지역순</p><p class="prio-card__desc">익숙한 지역의 요청 먼저</p></div>
+          </div>
+          <div class="prio-card__bottom"><span data-summary="region">내 위치 기준 · 탄현동 외 0곳</span><button class="prio-card__link" data-go="region">지역 설정 ›</button></div>
+        </div>
+
+        <div class="v2-card prio-card" style="top:423.5px" data-action="pick-priority" data-value="route" role="radio" tabindex="0">
+          <div class="prio-card__top">
+            <span class="radio"></span>
+            <img class="prio-card__img prio-card__img--route" src="assets/3d-bus-shelter.png" alt="" />
+            <div class="prio-card__text"><p class="prio-card__title">우선 노선순</p><p class="prio-card__desc">잘 아는 버스 노선의 요청 먼저</p></div>
+          </div>
+          <div class="prio-card__bottom"><span data-summary="route">선택한 노선 없음</span><button class="prio-card__link" data-go="route">노선 설정 ›</button></div>
+        </div>
+
+        <button class="btn btn--primary v2-cta v2-cta--save" data-action="save-priority">저장하기</button>
+      </section>
+
+      <!-- ===== 1-2. 우선 지역 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="region" data-title="우선 지역" data-prev="priority">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="priority" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">우선 지역</p>
+          </div>
+        </div>
+        <p class="v2-title">익숙한 지역을<br />최대 3곳까지 골라요</p>
+        <div class="map-box" id="map-box">
+          <span class="map-box__label">지도 영역</span>
+          <span class="map-box__range"></span>
+          <span class="map-box__dot"></span>
+        </div>
+        <div class="v2-card toggle-card" data-action="toggle-mylocation" role="checkbox" tabindex="0">
+          <div><p class="toggle-card__title">내 위치 기준으로 받기</p><p class="toggle-card__desc">지금 있는 곳 주변의 요청을 먼저 받아요</p></div>
+          <span class="check is-on" id="mylocation-check"></span>
+        </div>
+        <div class="km-row" id="km-row">
+          <button class="seg" data-action="pick-km" data-km="1">1km</button>
+          <button class="seg is-on" data-action="pick-km" data-km="3">3km</button>
+          <button class="seg" data-action="pick-km" data-km="5">5km</button>
+        </div>
+        <p class="v2-section" style="top:575.5px">익숙한 지역 <span class="count" id="area-count">1/3</span></p>
+        <div class="chip-list" id="area-chips" style="top:608px"></div>
+        <button class="btn btn--primary v2-cta v2-cta--save" data-go="priority">저장하기</button>
+      </section>
+
+      <!-- ===== 1-3. 지역 고르기 (시트) ===== -->
+      <section class="screen screen--portrait region-sheet" data-screen="region-sheet" data-title="지역 고르기" data-prev="region">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="region" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">우선 지역</p>
+          </div>
+        </div>
+        <div class="sheet">
+          <span class="sheet__handle"></span>
+          <label class="search-box search-box--sheet">
+            <input type="search" placeholder="동네 이름을 검색해보세요" data-filter="area" aria-label="동네 이름 검색" />
+            <img src="assets/v2/search-light.png" alt="" />
+          </label>
+          <p class="v2-section">내 주변 지역 <span class="count count--accent" id="area-near-count">5곳</span></p>
+          <div class="area-list" id="area-list" role="radiogroup"></div>
+          <button class="btn btn--primary v2-cta v2-cta--save" style="top:662px" data-action="add-area">이 지역 선택하기</button>
+        </div>
+      </section>
+
+      <!-- ===== 1-4. 우선 노선 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="route" data-title="우선 노선" data-prev="priority">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="priority" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">우선 노선</p>
+          </div>
+        </div>
+        <p class="v2-title">잘 아는 버스 노선을<br />골라 주세요</p>
+        <label class="search-box search-box--route">
+          <img src="assets/v2/search-gray.png" alt="" />
+          <input type="search" placeholder="노선 번호를 검색해요" data-filter="route" inputmode="numeric" aria-label="노선 번호 검색" />
+        </label>
+        <p class="v2-section" style="top:282.5px">선택한 노선 <span class="count" id="route-count">2</span></p>
+        <div class="chip-list" id="route-chips" style="top:314px"></div>
+        <p class="v2-section" style="top:378px">내 주변 정류장의 노선</p>
+        <div class="route-list" id="route-list"></div>
+        <button class="btn btn--primary v2-cta v2-cta--save" data-go="priority">저장하기</button>
+      </section>
+
+      <!-- ===== 1-5. 안내 가이드 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="guide" data-title="안내 가이드" data-prev="home">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="home" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">안내 가이드</p>
+          </div>
+        </div>
+        <p class="v2-title" style="top:122.4px">말로 그림을 그리듯<br />한 번에 하나씩 안내해요</p>
+        <div class="guide-tabs" role="tablist">
+          <button class="seg is-on" data-action="guide-tab" data-tab="basic" role="tab" style="width:77.5px">기본 원칙</button>
+          <button class="seg" data-action="guide-tab" data-tab="direction" role="tab" style="width:80px">방향·거리</button>
+          <button class="seg" data-action="guide-tab" data-tab="bus" role="tab" style="width:80.5px">버스 탑승</button>
+          <button class="seg" data-action="guide-tab" data-tab="danger" role="tab" style="width:52px">위험</button>
+        </div>
+        <div class="guide-list" id="guide-list"></div>
+        <button class="btn btn--primary v2-cta" data-go="home">홈</button>
+      </section>
+
+      <!-- ===== 1-6. 1365 봉사시간 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="vol1365" data-title="1365 봉사시간" data-prev="home">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="home" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">1365 봉사시간</p>
+          </div>
+        </div>
+        <img class="vol-head__img" src="assets/heart-hands.png" alt="" />
+        <p class="v2-title vol-head__title">함께한 시간이<br />가치 있는 기록으로</p>
+        <div class="v2-card vol-stats">
+          <div class="vol-stats__cell"><p class="vol-stats__label">누적 봉사 시간</p><p class="vol-stats__value">00<small>시간</small>00<small>분</small></p></div>
+          <div class="vol-stats__cell"><p class="vol-stats__label">이번 달 봉사</p><p class="vol-stats__value">0<small>회</small></p></div>
+        </div>
+        <div class="v2-card vol-portal">
+          <div>
+            <p class="vol-portal__title">1365 자원봉사포털 <span class="vol-portal__badge" id="portal-badge">연결 전</span></p>
+            <p class="vol-portal__desc" id="portal-desc">연결하면 봉사 시간이 인증돼요</p>
+          </div>
+          <button class="btn btn--primary" data-action="connect-1365" id="portal-btn">연결하기</button>
+        </div>
+        <p class="v2-section" style="top:418.5px; font-size:var(--fs-section)">이렇게 인증돼요</p>
+        <ol class="vol-steps">
+          <li><b>1</b>봉사가 끝나면 시간이 자동으로 기록돼요</li>
+          <li><b>2</b>기록은 매달 1365로 보내져요</li>
+          <li><b>3</b>1365에서 실적과 확인서를 받아요</li>
+        </ol>
+        <div class="vol-log-head"><h3>봉사 기록</h3><button>전체 보기</button></div>
+        <div class="vol-log">
+          <div><p class="vol-log__title">00동 · 버스 탑승</p><p class="vol-log__sub">00.00 · 00분</p></div>
+          <span class="vol-log__state">인증 완료</span>
+        </div>
+        <button class="btn btn--primary v2-cta" data-go="home">홈</button>
+      </section>
+
+      <!-- ===== 1-7. 환경 점검 ===== -->
+      <section class="screen screen--portrait bg-app" data-screen="envcheck" data-title="환경 점검" data-prev="home">
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="home" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">환경 점검</p>
+          </div>
+        </div>
+        <div class="env-ring" id="env-ring">
+          <svg viewBox="0 0 78 78" aria-hidden="true"><circle class="env-ring__track" cx="39" cy="39" r="35.25" /><circle class="env-ring__bar" cx="39" cy="39" r="35.25" /></svg>
+          <span class="env-ring__num" id="env-num">3/4</span>
+        </div>
+        <p class="v2-title env-title" id="env-title">하나만 더 확인하면<br />도움을 드릴 수 있어요</p>
+
+        <div class="v2-card env-mic">
+          <div class="env-mic__head">
+            <img class="row-card__icon" src="assets/v2/env-mic.png" alt="" />
+            <p class="row-card__title">마이크</p>
+            <span class="row-card__state">정상</span>
+          </div>
+          <div class="env-meter" id="env-meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="env-mic__hint">“안녕하세요”라고 말해 보세요</p>
+        </div>
+        <div class="v2-card row-card env-card" style="top:355.5px">
+          <img class="row-card__icon" src="assets/v2/env-headphones.png" alt="" />
+          <div class="row-card__text"><p class="row-card__title">스피커 · 이어폰</p><p class="row-card__desc">이용자의 목소리가 들리는지 확인해요</p></div>
+          <button class="btn-outline" data-action="test-speaker">들어보기</button>
+        </div>
+        <div class="v2-card row-card env-card" style="top:437.5px">
+          <img class="row-card__icon" src="assets/v2/env-wifi.png" alt="" />
+          <div class="row-card__text"><p class="row-card__title">네트워크</p><p class="row-card__desc">Wi-Fi · 시야 영상이 끊기지 않아요</p></div>
+          <span class="row-card__state">정상</span>
+        </div>
+        <div class="v2-card row-card env-card" style="top:519.5px">
+          <img class="row-card__icon" src="assets/v2/env-bell.png" alt="" />
+          <div class="row-card__text"><p class="row-card__title">요청 알림</p><p class="row-card__desc">잠금 화면에서도 알려드려요</p></div>
+          <span class="row-card__state">켜짐</span>
+        </div>
+        <div class="v2-card row-card env-card is-warn" style="top:601px; height:68px" id="env-rotate" data-action="fix-rotate" role="button" tabindex="0">
+          <img class="row-card__icon" src="assets/v2/env-rotate.png" alt="" />
+          <div class="row-card__text"><p class="row-card__title">화면 회전</p><p class="row-card__desc">회전 잠금을 풀어 주세요</p></div>
+          <span class="row-card__state">확인 필요</span>
+        </div>
+        <button class="btn btn--primary v2-cta" data-go="home">홈</button>
+      </section>
+      <!-- ===== 2. 도움 요청 ===== -->
+      <section class="screen screen--portrait bg-home" data-screen="request" data-title="도움 요청" data-group="봉사 흐름">
+        <div class="orb orb--a"><img src="assets/ellipse-a1.svg" alt="" /></div>
+        <div class="orb orb--b"><img src="assets/ellipse-b1.svg" alt="" /></div>
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header"><img class="app-header__logo" src="assets/logo.svg" alt="가늠" /></div>
+        </div>
+
+        <p class="screen-title request-title">OO님, 도움이 필요한<br />이용자가 있어요.</p>
+
+        <div class="request-card-wrap">
+          <article class="request-card">
+            <div class="request-card__top">
+              <div class="request-card__badge-row"><span class="badge">2분 전 요청</span></div>
+              <div class="request-card__main">
+                <img class="request-card__img" src="assets/illust-bus-stop.png" alt="버스 정류장에서 기다리는 이용자 일러스트" />
+                <p class="request-card__title">이용자가<span class="c-primary"> 탄현동 근처</span>에서<br />안내를 기다리고 있어요</p>
+                <p class="meta">버스 도착 <strong>약 13분 후</strong></p>
+              </div>
+            </div>
+            <button class="btn btn--light btn--sm" data-go="timer">요청 확인하기</button>
+          </article>
+        </div>
+
+        <button class="btn btn--primary request-back" data-go="home">뒤로 가기</button>
+
+        <div class="screen-bottom">
+          <div data-include="tab-bar"></div>
+          <div class="home-indicator"></div>
+        </div>
+      </section>
+
+      <!-- ===== 3. 3분 알리미 ===== -->
+      <section class="screen screen--portrait bg-timer" data-screen="timer" data-title="3분 알리미">
+        <div class="orb orb--a"><img src="assets/ellipse-a2.svg" alt="" /></div>
+        <div class="orb orb--b"><img src="assets/ellipse-b2.svg" alt="" /></div>
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="request" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">3분 알리미</p>
+          </div>
+        </div>
+
+        <div class="timer-main">
+          <p class="screen-title"><span class="c-secondary">3분 동안</span> 요청 내용을<br />확인할 수 있어요</p>
+          <div class="timer-main__body">
+            <div class="timer-display">
+              <img class="timer-display__frame timer-display__frame--outer" src="assets/timer-frame-outer.svg" alt="" />
+              <img class="timer-display__frame timer-display__frame--inner" src="assets/timer-frame-inner.svg" alt="" />
+              <p class="timer-display__time t-num-64" data-timer="big">03<span class="colon">:</span>00</p>
+              <p class="timer-display__msg">이용자가 도움을 기다리고 있어<br />시간이 정해져 있어요</p>
+              <div class="timer-display__bar">
+                <div class="progress" data-progress>
+                  <img class="progress__track" src="assets/progress-track.svg" alt="" />
+                  <img class="progress__glow" src="assets/progress-glow.svg" alt="" />
+                  <div class="progress__fill-clip"><div><img class="progress__fill" src="assets/progress-fill.svg" alt="" /></div></div>
+                </div>
+              </div>
+              <p class="timer-display__hint" data-timer="hint">버튼을 누르면 시작돼요</p>
+            </div>
+            <ul class="info-box bullet-list">
+              <li>3분 동안 이 요청은 나에게 맡겨져요</li>
+              <li class="is-accent">이용자의 대기 시간을 줄이기 위한 시간이에요.</li>
+              <li>현재 위치와 탑승 정보, 요청 내용을 확인해요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="btn btn--gradient timer-start" data-action="start-timer" data-timer="start-btn">3분 시작하기</button>
+        <div class="screen-bottom"><div class="home-indicator"></div></div>
+      </section>
+
+      <!-- ===== 4. 도움 상세 ===== -->
+      <section class="screen screen--portrait bg-detail" data-screen="detail" data-title="도움 상세">
+        <div class="orb orb--a"><img src="assets/ellipse-a2.svg" alt="" /></div>
+        <div class="orb orb--b"><img src="assets/ellipse-b2.svg" alt="" /></div>
+        <div class="screen-top">
+          <div data-include="status-bar"></div>
+          <div class="app-header">
+            <button class="app-header__back" data-go="timer" aria-label="뒤로"><img src="assets/icon-back.svg" alt="" /></button>
+            <p class="app-header__title">도움 상세</p>
+          </div>
+        </div>
+
+        <div class="detail-main">
+          <div class="detail-main__top">
+            <p class="screen-title">이용자의 <span class="c-secondary">시야</span>를<br />확인하고 있어요</p>
+            <div class="timer-compact">
+              <div class="timer-compact__inner">
+                <p class="timer-compact__time t-num-48" data-timer="small">03:00</p>
+                <div class="progress-line" data-progress>
+                  <div class="progress-line__track"></div>
+                  <div class="progress-line__clip"><img src="assets/progress-line.svg" alt="" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-main__body">
+            <div class="detail-where">
+              <p class="detail-where__title"><span class="c-primary">탄현동</span>에서 도움이 필요해요</p>
+              <div class="detail-where__row">
+                <div class="detail-where__img"><img src="assets/illust-friends.png" alt="이용자와 봉사자 캐릭터 일러스트" /></div>
+                <dl class="bus-facts">
+                  <div class="bus-facts__row"><dt>버스 노선</dt><dd>090번</dd></div>
+                  <div class="bus-facts__row"><dt>도착 예정</dt><dd>약 13분 후</dd></div>
+                  <div class="bus-facts__row"><dt>버스 위치</dt><dd>접근 중</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="guideline">
+              <div class="guideline__inner">
+                <div class="guideline__head">
+                  <div class="guideline__label"><p>이 이용자의 안내 방식</p><p>가이드 라인</p></div>
+                  <div class="chip-row">
+                    <span class="chip">거리 · 걸음 수</span>
+                    <span class="chip">방향 · 좌우</span>
+                    <span class="chip">보조 · 흰지팡이</span>
+                  </div>
+                </div>
+                <ul class="bullet-list bullet-list--sm">
+                  <li>방향은 이용자 기준으로, 한 번에 한 가지만 말해요</li>
+                  <li>거리는 이용자의 선호 단위로 함께 말해요</li>
+                  <li>위험하면 먼저 “멈추세요”라고 해요</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-pair detail-actions">
+          <button class="btn btn--secondary" data-go="timer">뒤로 가기</button>
+          <button class="btn btn--primary" data-action="open-dialog" data-dialog="view-confirm">시야 공유하기</button>
+        </div>
+        <div class="screen-bottom"><div class="home-indicator"></div></div>
+
+        <!-- 팝업: 시야를 확인해요 -->
+        <div class="dialog-layer" id="view-confirm" hidden>
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="view-confirm-title">
+            <img class="dialog__img" src="assets/illust-room.png" alt="" />
+            <div class="dialog__text">
+              <p class="dialog__title" id="view-confirm-title">시야를 확인해요</p>
+              <p class="dialog__desc">이용자가 바라보는 화면을 통해<br />주변 상황과 탑승 환경을 확인해 주세요.</p>
+            </div>
+            <div class="btn-pair btn-pair--sm">
+              <button class="btn btn--md btn--secondary" data-action="close-dialog">뒤로 가기</button>
+              <button class="btn btn--md btn--primary" data-go="view1">확인하기</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 팝업: 시간이 끝났을 때 -->
+        <div class="dialog-layer" id="time-over" hidden>
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="time-over-title">
+            <div class="dialog__text">
+              <p class="dialog__title" id="time-over-title">확인 시간이 끝났어요</p>
+              <p class="dialog__desc">이용자가 오래 기다리지 않도록<br />요청이 다른 봉사자에게 넘어갔어요.</p>
+            </div>
+            <button class="btn btn--md btn--gradient" style="width:240px" data-go="home">홈으로 이동</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 5. 시야 연결 ===== -->
+      <section class="screen screen--landscape" data-screen="view1" data-title="시야 연결" data-group="시야 공유 (가로)" data-next="view2">
+        <div class="view-video" data-action="next"><img src="assets/view-street.png" alt="이용자 시야: 버스 정류장 앞 인도" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill pill--lg glass" style="left:24px; top:23px"><b class="t-14-b" style="color:var(--text-on-glass)">090번</b><span class="t-14-m">도착 약 13분 후</span></div>
+        <div class="toolbar" style="left:776px; top:96px">
+          <button class="tool"><span class="ic"><img src="assets/icon-guardian.svg" alt="" width="20" height="19" /></span>안내</button>
+          <button class="tool"><span class="ic"><img src="assets/icon-voice-light.svg" alt="" width="19.9" height="18.24" style="margin-right:-1px" /></span>음성</button>
+        </div>
+        <img class="ar focus-ring" src="assets/focus-ring-dim.svg" alt="" style="left:474px; top:103px" />
+        <div class="pill glass pill--no-border" style="left:506px; top:267px">12M</div>
+        <div class="ar guide-line"><img src="assets/guide-line-down.svg" alt="" /></div>
+
+        <div class="dialog-layer dialog-layer--glass" style="z-index:20" data-action="next">
+          <div class="dialog dialog--plain">
+            <div class="dialog__text">
+              <p class="dialog__title">시야가 연결되었어요</p>
+              <p class="dialog__desc">안내를 시작하기 전, 이용자의 위치와<br />주변 상황을 확인해 주세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 6. 시야 공유 · 안내 시작 전 ===== -->
+      <section class="screen screen--landscape" data-screen="view2" data-title="임시 연결" data-next="view2-1">
+        <div class="view-video" data-action="next"><img src="assets/view-street.png" alt="이용자 시야: 버스 정류장 앞 인도" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill glass" style="left:24px; top:20px"><span class="pill__label">090 버스 도착까지 남은 시간</span><span class="pill__time" data-countdown="12:46">12:46</span></div>
+        <div class="pill glass" style="left:24px; top:68px"><span class="pill__label">이용자와 임시 연결중입니다</span></div>
+        <div class="toolbar toolbar--center" style="left:776px">
+          <button class="tool is-on" data-action="speak"><span class="ic"><img src="assets/icon-voice.svg" alt="" width="19.9" height="18.24" style="margin-right:-1px" /></span>음성</button>
+          <button class="tool is-on" data-action="toggle-ar"><span class="ic"><img src="assets/icon-guardian.svg" alt="" width="20" height="19" /></span>안내</button>
+          <button class="tool" data-go="view2-1"><span class="ic"><img src="assets/icon-arrow-left.svg" alt="" width="20" height="18" style="transform:rotate(180deg)" /></span>봉사 시작</button>
+          <button class="tool" data-go="detail"><span class="ic"><img src="assets/icon-arrow-left.svg" alt="" width="20" height="18" /></span>뒤로 가기</button>
+        </div>
+        <img class="ar focus-ring" src="assets/focus-ring.svg" alt="" style="left:474px; top:103px" />
+        <div class="ar toast-stack" style="left:521px; top:185px; width:186px">
+          <div class="pill glass" style="width:100%; backdrop-filter:none"><img class="ic-bus" src="assets/icon-bus.svg" alt="" />버스 정류장까지의 거리</div>
+          <div class="pill glass pill--no-border"><span class="ic-dir"><img src="assets/icon-direction.svg" alt="" /></span>12M</div>
+        </div>
+        <div class="ar guide-line"><img src="assets/guide-line-down.svg" alt="" /></div>
+        <p class="voice-card">좌측의 도로가 있어 위험하니 이용자분께 주의안내를 해주세요.</p>
+      </section>
+
+      <!-- ===== 7. 위험 안내 ===== -->
+      <section class="screen screen--landscape" data-screen="view2-1" data-title="위험 안내" data-next="view2-2">
+        <div class="view-video" data-action="next"><img src="assets/view-street.png" alt="이용자 시야: 버스 정류장 앞 인도" /></div>
+        <div class="ar danger-zone"><img src="assets/danger-zone.svg" alt="" /></div>
+        <div class="ar warn-tag" style="left:134px; top:174px"><img src="assets/icon-warning.svg" alt="" />좌측 도로 주의!</div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill glass" style="left:24px; top:20px"><span class="pill__label">090 버스 도착까지 남은 시간</span><span class="pill__time" data-countdown="12:46">12:46</span></div>
+        <div data-include="toolbar-2" style="display:contents"></div>
+        <img class="ar focus-ring" src="assets/focus-ring.svg" alt="" style="left:474px; top:103px" />
+        <div class="ar toast-stack" style="left:521px; top:185px; width:186px">
+          <div class="pill glass" style="width:100%; backdrop-filter:none"><span class="ic-stop"><img src="assets/icon-bus-stop.svg" alt="" /></span>버스 정류장까지의 거리</div>
+          <div class="pill glass pill--no-border"><span class="ic-dir"><img src="assets/icon-direction.svg" alt="" /></span>12M</div>
+        </div>
+        <div class="ar guide-line"><img src="assets/guide-line-down.svg" alt="" /></div>
+        <p class="voice-card">좌측의 도로가 있어 위험하니 이용자분께 주의안내를 해주세요.</p>
+      </section>
+
+      <!-- ===== 8. 걸음 안내 ===== -->
+      <section class="screen screen--landscape" data-screen="view2-2" data-title="걸음 안내" data-next="view3">
+        <div class="view-video" data-action="next"><img src="assets/view-street.png" alt="이용자 시야: 버스 정류장 앞 인도" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill glass" style="left:24px; top:20px"><span class="pill__label">090 버스 도착까지 남은 시간</span><span class="pill__time" data-countdown="12:40">12:40</span></div>
+        <div data-include="toolbar-2" style="display:contents"></div>
+        <img class="ar focus-ring" src="assets/focus-ring.svg" alt="" style="left:474px; top:103px" />
+        <div class="ar toast-stack" style="left:521px; top:185px; width:186px">
+          <div class="pill glass" style="width:100%; backdrop-filter:none"><span class="ic-stop"><img src="assets/icon-bus-stop.svg" alt="" /></span>버스 정류장까지의 거리</div>
+          <div class="pill glass pill--no-border"><span class="ic-dir"><img src="assets/icon-direction.svg" alt="" /></span>12M</div>
+        </div>
+        <div class="ar guide-line"><img src="assets/guide-line-down.svg" alt="" /></div>
+        <p class="voice-card">정류장까지 앞으로 약 8걸음 남았음을 알려주세요.</p>
+        <div class="ar danger-zone"><img src="assets/danger-zone.svg" alt="" /></div>
+        <div class="ar warn-tag" style="left:134px; top:174px"><img src="assets/icon-warning.svg" alt="" />좌측 도로 주의!</div>
+      </section>
+
+      <!-- ===== 9. 정류장 도착 · 버스 기다리기 ===== -->
+      <section class="screen screen--landscape" data-screen="view3" data-title="버스 기다리기" data-next="view4">
+        <div class="view-video" data-action="next"><img src="assets/view-shelter.png" alt="이용자 시야: 버스 정류장 안내판" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill glass" style="left:24px; top:20px"><span class="pill__label">090 버스 도착까지 남은 시간</span><span class="pill__time" data-countdown="12:10">12:10</span></div>
+        <img class="ar focus-ring" src="assets/focus-ring.svg" alt="" style="left:509px; top:80px" />
+        <div class="ar toast-stack" style="left:524px; top:161px; width:195px">
+          <div class="pill glass" style="width:100%; backdrop-filter:none"><img class="ic-bus" src="assets/icon-bus.svg" alt="" />090번 버스 · 4정류장 전</div>
+        </div>
+        <div data-include="toolbar-2" style="display:contents"></div>
+        <p class="voice-card">090버스가 도착까지 4정거장남았음을 말씀해주세요</p>
+      </section>
+
+      <!-- ===== 10. 버스 도착 ===== -->
+      <section class="screen screen--landscape" data-screen="view4" data-title="버스 도착" data-next="view5">
+        <div class="view-video view-video--door" data-action="next"><img src="assets/view-bus-door.jpg" alt="이용자 시야: 도착한 090번 버스 문" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="pill glass" style="left:24px; top:20px; backdrop-filter:none"><span class="pill__label" style="color:#b8bdc7">남은 시간</span><span class="pill__time">도착</span></div>
+        <div data-include="toolbar-2" style="display:contents"></div>
+        <img class="ar focus-ring" src="assets/focus-ring.svg" alt="" style="left:359px; top:122px" />
+        <div class="ar toast-stack" style="left:401px; top:242px; width:159px">
+          <div class="pill glass" style="width:100%; backdrop-filter:none"><img class="ic-bus" src="assets/icon-bus.svg" alt="" />버스가 도착했어요!</div>
+        </div>
+        <div class="ar guide-line guide-line--short"><div><img src="assets/guide-line-short.svg" alt="" /></div></div>
+        <p class="voice-card" style="width:302px">버스가 도착했다고 이용자께 안내해주세요.</p>
+      </section>
+
+      <!-- ===== 11. 탑승 완료 ===== -->
+      <section class="screen screen--landscape" data-screen="view5" data-title="탑승 완료">
+        <div class="view-video view-video--dark"><img src="assets/view-bus-front.png" alt="이용자 시야: 090번 버스 앞" /></div>
+        <div class="view-gradient-top"></div>
+        <div class="view-gradient-bottom"></div>
+        <div class="dialog-layer" style="background:none">
+          <div class="dialog">
+            <div class="dialog__text">
+              <p class="dialog__title">안전하게 탑승했어요!</p>
+              <p class="dialog__desc">090버스를 안전하게 탑승했어요!</p>
+            </div>
+            <button class="btn btn--md btn--gradient" style="width:240px" data-go="home">홈으로 이동</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 반복되는 부품 (JS가 data-include 자리에 끼워 넣어요) -->
+  <template id="tpl-status-bar">
+    <div class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <span class="status-bar__icons" aria-hidden="true">
+        <svg width="19" height="12" viewBox="0 0 19 12" fill="#fff"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="5.2" y="5" width="3.2" height="7" rx="1"/><rect x="10.4" y="2.5" width="3.2" height="9.5" rx="1"/><rect x="15.6" y="0" width="3.2" height="12" rx="1"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2C13.8 1.7 11.3.6 8.5.6S3.2 1.7 1.3 3.6l1.2 1.2c1.6-1.5 3.7-2.4 6-2.4Z"/><path d="M8.5 5.9c1.4 0 2.6.5 3.6 1.4l1.2-1.2C12 4.9 10.3 4.1 8.5 4.1S5 4.9 3.7 6.1l1.2 1.2c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8.5 9.3c.5 0 1 .2 1.3.5L8.5 11.2 7.2 9.8c.3-.3.8-.5 1.3-.5Z"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="#fff" stroke-opacity=".35"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#fff" fill-opacity=".4"/></svg>
+      </span>
+    </div>
+  </template>
+
+  <template id="tpl-tab-bar">
+    <nav class="tab-bar" aria-label="탭">
+      <button class="tab-bar__item is-selected" data-go="home"><img src="assets/tab-home.svg" alt="" />홈</button>
+      <button class="tab-bar__item" disabled><img src="assets/tab-clock.svg" alt="" />기록</button>
+      <button class="tab-bar__item" disabled><img src="assets/tab-user.svg" alt="" />등록</button>
+    </nav>
+  </template>
+
+  <template id="tpl-toolbar-2">
+    <div class="toolbar toolbar--center" style="left:776px">
+      <button class="tool is-on" data-action="speak"><span class="ic"><img src="assets/icon-voice.svg" alt="" width="19.9" height="18.24" style="margin-right:-1px" /></span>음성</button>
+      <button class="tool is-on" data-action="toggle-ar"><span class="ic"><img src="assets/icon-guardian.svg" alt="" width="20" height="19" /></span>안내</button>
+    </div>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
