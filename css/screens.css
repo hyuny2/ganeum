@@ -270,3 +270,29 @@ body.shot { display: block; background: #000; overflow: hidden; }
 .proto-nav li.proto-nav__group:first-child { margin-top: 0; }
 .shot *, .shot *::before, .shot *::after { animation: none !important; transition: none !important; }
 .proto-nav { scrollbar-width: thin; scrollbar-color: #2a2d36 transparent; }
+
+/* ---------- 휴대폰으로 열었을 때: 기기 틀 없이 화면 가득, 목록은 버튼으로 ---------- */
+.nav-toggle { display: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  body.proto { grid-template-columns: 1fr; height: 100dvh; }
+  .proto-nav {
+    position: fixed; inset: 0 auto 0 0; z-index: 50;
+    width: min(300px, 85vw);
+    background: #0b0c11;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  body.nav-open .proto-nav { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
+  .stage { background: #000; }
+  .device { border-radius: 0; box-shadow: none; }
+  .device.is-landscape { border-radius: 0; }
+  .nav-toggle {
+    display: grid; place-items: center;
+    position: fixed; top: 8px; right: 8px; z-index: 60;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(20, 22, 30, 0.75); border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary); font: 600 18px/1 var(--font);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  body.shot .nav-toggle { display: none; }
+}

@@ -37,11 +37,22 @@
     const landscape = device.classList.contains("is-landscape");
     const w = landscape ? 874 : 402;
     const h = landscape ? 402 : 874;
-    const pad = 64;
-    const scale = Math.min(1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
+    const phone = phoneView.matches; // 휴대폰으로 열면 틀 없이 화면에 꽉 차게
+    const pad = phone ? 0 : 64;
+    const scale = Math.min(phone ? 1.5 : 1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
     device.style.setProperty("--fit", scale.toFixed(3));
   }
   window.addEventListener("resize", fit);
+
+  // 휴대폰 화면: 오른쪽 위 ☰ 버튼으로 화면 목록 열고 닫기
+  const phoneView = window.matchMedia("(max-width: 700px), (max-height: 500px)");
+  const navToggle = document.querySelector(".nav-toggle");
+  if (navToggle) {
+    navToggle.addEventListener("click", () => document.body.classList.toggle("nav-open"));
+    document.querySelector(".proto-nav").addEventListener("click", (e) => {
+      if (e.target.closest("button")) document.body.classList.remove("nav-open");
+    });
+  }
 
   // ---------- 3. 화면 이동 ----------
   let current = null;

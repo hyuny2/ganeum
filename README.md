@@ -1,5 +1,12 @@
 # 가늠 — 코드로 만든 봉사자 앱
 
+
+## 온라인 주소
+
+- **프로토타입**: https://hyuny2.github.io/ganeum/ (휴대폰으로 열면 틀 없이 화면 가득 보이고, 오른쪽 위 ☰ 버튼으로 화면 목록을 열어요)
+- **디자인 시스템**: https://hyuny2.github.io/ganeum/design-system.html
+- **코드 저장소**: https://github.com/hyuny2/ganeum — 고친 뒤 `git push` 하면 1~2분 뒤 위 주소에 반영돼요.
+
 피그마 파일 **‘가늠 UI 코드 구현’**의 UI 페이지를 그대로 웹 코드로 옮긴 프로토타입과 디자인 시스템 문서예요.
 2차로 받은 화면 13장(온보딩·설정·안내 화면, `design-ref/new/`)도 더했어요. 지금은 **23개 화면**이에요.
 
