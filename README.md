@@ -3,7 +3,7 @@
 
 ## 온라인 주소
 
-- **프로토타입**: https://hyuny2.github.io/ganeum/ (휴대폰으로 열면 틀 없이 화면 가득 보이고, 오른쪽 위 ☰ 버튼으로 화면 목록을 열어요)
+- **프로토타입**: https://hyuny2.github.io/ganeum/ (휴대폰으로 열면 가로를 꽉 채우고 위아래로 밀어서 봐요. 오른쪽 위 ☰ 버튼으로 화면 목록. 사파리에서 공유 → **홈 화면에 추가**하면 주소창 없이 앱처럼 전체 화면으로 열려요)
 - **디자인 시스템**: https://hyuny2.github.io/ganeum/design-system.html
 - **코드 저장소**: https://github.com/hyuny2/ganeum — 고친 뒤 `git push` 하면 1~2분 뒤 위 주소에 반영돼요.
 

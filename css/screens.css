@@ -283,7 +283,14 @@ body.shot { display: block; background: #000; overflow: hidden; }
     transition: transform 0.25s ease;
   }
   body.nav-open .proto-nav { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.5); }
-  .stage { background: #000; }
+  .stage { background: var(--background); }
+  /* 세로 화면: 위에 붙여서 가로 꽉, 넘치는 높이는 스크롤 */
+  body.is-phone-portrait .stage { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  body.is-phone-portrait .device {
+    top: var(--top, 0px);
+    transform-origin: top center;
+    transform: translateX(-50%) scale(var(--fit, 1));
+  }
   .device { border-radius: 0; box-shadow: none; }
   .device.is-landscape { border-radius: 0; }
   .nav-toggle {
@@ -295,4 +302,9 @@ body.shot { display: block; background: #000; overflow: hidden; }
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
   body.shot .nav-toggle { display: none; }
+}
+
+/* 홈 화면에 추가해서 앱처럼 열었을 때: 진짜 상태 표시줄이 위에 겹치므로 그림 속 상태 표시줄은 숨겨요 */
+@media (display-mode: standalone) {
+  body.is-phone-portrait .status-bar { visibility: hidden; }
 }

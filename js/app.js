@@ -37,10 +37,18 @@
     const landscape = device.classList.contains("is-landscape");
     const w = landscape ? 874 : 402;
     const h = landscape ? 402 : 874;
-    const phone = phoneView.matches; // 휴대폰으로 열면 틀 없이 화면에 꽉 차게
-    const pad = phone ? 0 : 64;
-    const scale = Math.min(phone ? 1.5 : 1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
-    device.style.setProperty("--fit", scale.toFixed(3));
+    const phone = phoneView.matches;
+    let scale;
+    if (phone && !landscape) {
+      // 휴대폰 세로 화면: 가로를 꽉 채우고, 높이가 모자라면 위아래로 밀어서 봐요
+      scale = stage.clientWidth / w;
+      device.style.setProperty("--top", Math.max(0, (stage.clientHeight - h * scale) / 2) + "px");
+    } else {
+      const pad = phone ? 0 : 64;
+      scale = Math.min(phone ? 1.5 : 1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
+    }
+    document.body.classList.toggle("is-phone-portrait", phone && !landscape);
+    device.style.setProperty("--fit", scale.toFixed(4));
   }
   window.addEventListener("resize", fit);
 
@@ -70,6 +78,7 @@
     next.classList.add("is-active");
     device.classList.toggle("is-landscape", next.classList.contains("screen--landscape"));
     fit();
+    device.parentElement.scrollTop = 0; // 새 화면은 맨 위부터
 
     if (id === "home") resetTimer();
     if (id.startsWith("view")) pauseTimer(); // 시야 공유를 시작하면 요청을 맡은 것이라 타이머를 멈춰요
