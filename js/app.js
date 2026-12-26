@@ -43,7 +43,10 @@
       // 휴대폰 세로 화면: 가로를 꽉 채우고, 높이가 모자라면 위아래로 밀어서 봐요
       scale = stage.clientWidth / w;
       device.style.setProperty("--top", Math.max(0, (stage.clientHeight - h * scale) / 2) + "px");
+      // 온보딩 버튼 위치용: 보이는 높이 (그림과 겹치지 않게 660보다 작아지지는 않아요)
+      device.style.setProperty("--vis-h", Math.min(h, Math.max(660, stage.clientHeight / scale)) + "px");
     } else {
+      device.style.removeProperty("--vis-h");
       const pad = phone ? 0 : 64;
       scale = Math.min(phone ? 1.5 : 1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
     }

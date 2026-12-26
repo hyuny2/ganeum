@@ -26,6 +26,10 @@
       <img src="assets/logo.svg" alt="가늠" />
       <span>봉사자 앱 프로토타입</span>
     </div>
+    <div class="suite-tabs">
+      <a href="index.html" aria-current="page">프로토타입</a>
+      <a href="design-system.html">디자인 시스템</a>
+    </div>
     <div>
       <h2>흐름</h2>
       <ol id="flow-list"></ol>
@@ -34,7 +38,6 @@
       화면 속 버튼을 눌러 진행해요. 시야 공유 화면에서는 영상을 누르면 다음 장면으로 넘어가요.<br />
       <kbd>←</kbd> <kbd>→</kbd> 키로도 이동할 수 있어요.
     </p>
-    <a class="proto-nav__link" href="design-system.html">디자인 시스템 보기 →</a>
   </nav>
 
   <!-- ============ 가운데: 기기 ============ -->
@@ -56,7 +59,9 @@
           <p class="onboard__sub">정류장 위치, 버스 도착, 탑승 문을<br />차례로 안내해요</p>
           <img class="onboard__img onboard__img--glasses" src="assets/v2/3d-glasses.png" alt="" />
         </div>
+        <button class="skip-btn" data-go="permissions">건너뛰기</button>
         <div class="dots"><i class="is-on" data-go="onboard1"></i><i data-go="onboard2"></i><i data-go="onboard3"></i></div>
+        <button class="btn btn--primary v2-cta" data-go="onboard2">다음</button>
       </section>
 
       <!-- ===== 0-3. 온보딩 2 ===== -->
@@ -67,7 +72,9 @@
           <p class="onboard__sub">이용자의 시야를 봉사자와 연결해<br />정류장에서 버스에 오르기까지 함께해요</p>
           <img class="onboard__img onboard__img--phone" src="assets/v2/3d-phone.png" alt="" />
         </div>
+        <button class="skip-btn" data-go="permissions">건너뛰기</button>
         <div class="dots"><i data-go="onboard1"></i><i class="is-on" data-go="onboard2"></i><i data-go="onboard3"></i></div>
+        <button class="btn btn--primary v2-cta" data-go="onboard3">다음</button>
       </section>
 
       <!-- ===== 0-4. 온보딩 3 ===== -->

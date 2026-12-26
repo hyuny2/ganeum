@@ -223,7 +223,11 @@
 .onboard__img--phone { left: 143.5px; top: 374.5px; width: 107.7px; height: 156px; }
 .onboard__img--watch { left: 155.7px; top: 388px; width: 126.3px; height: 133px; }
 @keyframes float { 50% { transform: translateY(-6px); } }
-.onboard .dots { position: absolute; left: 0; right: 0; top: 636.5px; justify-content: center; }
+/* --vis-h: 휴대폰에서 실제로 보이는 높이. 화면이 짧으면 버튼과 점이 위로 올라와요 (app.js의 fit) */
+.onboard { --cta-top: min(705px, calc(var(--vis-h, 874px) - 78px)); }
+.onboard .v2-cta { top: var(--cta-top); }
+.onboard .skip-btn { position: absolute; right: 13px; top: 62px; }
+.onboard .dots { position: absolute; left: 0; right: 0; top: min(636.5px, calc(var(--cta-top) - 36px)); justify-content: center; }
 .onboard .dots i { cursor: pointer; }
 
 /* =========================================================

@@ -502,3 +502,26 @@ ul { list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 건너뛰기 (온보딩 오른쪽 위) : 글자는 작게, 누르는 칸은 44px ---------- */
+.skip-btn {
+  height: 44px;
+  padding: 0 12px;
+  font: 500 var(--fs-small)/1.3 var(--font);
+  color: var(--text-secondary);
+}
+.skip-btn:active { opacity: 0.6; }
+
+/* ---------- 프로토타입 ↔ 디자인 시스템 오가는 탭 (두 페이지가 같이 써요) ---------- */
+.suite-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-01); }
+.suite-tabs a {
+  flex: 1;
+  padding: 9px 6px;
+  border-radius: 9px;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  font: 600 13px/1.3 var(--font);
+  color: var(--text-secondary);
+}
+.suite-tabs a[aria-current] { background: var(--surface-03); color: var(--text-primary); }

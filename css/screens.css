@@ -55,17 +55,6 @@ body.proto {
 .proto-nav li button.is-current::before { background: var(--primary-600); color: var(--surface-01); }
 .proto-nav__tip { font: 400 12px/1.5 var(--font); color: var(--text-tertiary); }
 .proto-nav__tip kbd { font: 600 11px/1 var(--font); padding: 2px 5px; border-radius: 4px; background: var(--surface-02); color: var(--text-secondary); }
-.proto-nav__link {
-  display: block;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--surface-01);
-  border: 1px solid var(--surface-02);
-  color: var(--primary-600);
-  font: 600 14px/1.3 var(--font);
-  text-decoration: none;
-}
-.proto-nav__link:hover { border-color: var(--primary-600); }
 
 .stage {
   position: relative;
@@ -291,6 +280,8 @@ body.shot { display: block; background: #000; overflow: hidden; }
     transform-origin: top center;
     transform: translateX(-50%) scale(var(--fit, 1));
   }
+  /* 온보딩은 밀지 않아도 버튼까지 한눈에 보이게 */
+  body.is-phone-portrait .device:has(.onboard.is-active) { height: var(--vis-h); }
   .device { border-radius: 0; box-shadow: none; }
   .device.is-landscape { border-radius: 0; }
   .nav-toggle {
