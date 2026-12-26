@@ -280,8 +280,8 @@ body.shot { display: block; background: #000; overflow: hidden; }
     transform-origin: top center;
     transform: translateX(-50%) scale(var(--fit, 1));
   }
-  /* 온보딩은 밀지 않아도 버튼까지 한눈에 보이게 */
-  body.is-phone-portrait .device:has(.onboard.is-active) { height: var(--vis-h); }
+  /* 온보딩·권한 안내는 밀지 않아도 버튼까지 한눈에 보이게 */
+  body.is-phone-portrait .device:has(.onboard.is-active, .perm.is-active) { height: var(--vis-h); }
   .device { border-radius: 0; box-shadow: none; }
   .device.is-landscape { border-radius: 0; }
   .nav-toggle {
