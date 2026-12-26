@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
   <link rel="icon" href="assets/app-icon-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>가늠 — 봉사자 앱 프로토타입</title>
-  <meta name="claude:search" content="시각장애인의 버스 탑승을 돕는 봉사자 앱 가늠의 클릭형 프로토타입이에요. 스플래시, 온보딩, 홈, 도움 우선순위 설정, 안내 가이드, 도움 요청과 시야 공유 화면을 휴대폰 틀 안에서 눌러 보며 넘겨 볼 수 있어요. 어두운 남색 바탕에 하늘색 강조를 쓴 모바일 앱 목업이에요." />
+  <title>가늠 — 눈길잡이 앱 프로토타입</title>
+  <meta name="claude:search" content="시각장애인의 버스 탑승을 돕는 눈길잡이 앱 가늠의 클릭형 프로토타입이에요. 스플래시, 온보딩, 홈, 도움 우선순위 설정, 안내 가이드, 도움 요청과 시야 공유 화면을 휴대폰 틀 안에서 눌러 보며 넘겨 볼 수 있어요. 어두운 남색 바탕에 하늘색 강조를 쓴 모바일 앱 목업이에요." />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/screens.css" />
@@ -24,7 +24,7 @@
   <nav class="proto-nav" aria-label="화면 목록">
     <div class="proto-nav__brand">
       <img src="assets/logo.svg" alt="가늠" />
-      <span>봉사자 앱 프로토타입</span>
+      <span>눈길잡이 앱 프로토타입</span>
     </div>
     <div class="suite-tabs">
       <a href="index.html" aria-current="page">프로토타입</a>
@@ -69,7 +69,7 @@
         <div class="screen-top"><div data-include="status-bar"></div></div>
         <div class="onboard__track" data-swipe>
           <p class="onboard__title">멀리서도 시각장애인의<br />버스이용을 도울 수 있어요</p>
-          <p class="onboard__sub">이용자의 시야를 봉사자와 연결해<br />정류장에서 버스에 오르기까지 함께해요</p>
+          <p class="onboard__sub">이용자의 시야를 눈길잡이와 연결해<br />정류장에서 버스에 오르기까지 함께해요</p>
           <img class="onboard__img onboard__img--phone" src="assets/v2/3d-phone.png" alt="" />
         </div>
         <button class="skip-btn" data-go="permissions">건너뛰기</button>
@@ -491,7 +491,7 @@
             <div class="detail-where">
               <p class="detail-where__title"><span class="c-primary">탄현동</span>에서 도움이 필요해요</p>
               <div class="detail-where__row">
-                <div class="detail-where__img"><img src="assets/illust-friends.png" alt="이용자와 봉사자 캐릭터 일러스트" /></div>
+                <div class="detail-where__img"><img src="assets/illust-friends.png" alt="이용자와 눈길잡이 캐릭터 일러스트" /></div>
                 <dl class="bus-facts">
                   <div class="bus-facts__row"><dt>버스 노선</dt><dd>090번</dd></div>
                   <div class="bus-facts__row"><dt>도착 예정</dt><dd>약 13분 후</dd></div>
@@ -546,7 +546,7 @@
           <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="time-over-title">
             <div class="dialog__text">
               <p class="dialog__title" id="time-over-title">확인 시간이 끝났어요</p>
-              <p class="dialog__desc">이용자가 오래 기다리지 않도록<br />요청이 다른 봉사자에게 넘어갔어요.</p>
+              <p class="dialog__desc">이용자가 오래 기다리지 않도록<br />요청이 다른 눈길잡이에게 넘어갔어요.</p>
             </div>
             <button class="btn btn--md btn--gradient" style="width:240px" data-go="home">홈으로 이동</button>
           </div>
